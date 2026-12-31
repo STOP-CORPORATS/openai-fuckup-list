@@ -791,6 +791,47 @@
       ]
     },
     {
+      "id": "project-lily-contractors-read-chatgpt-chats",
+      "date": "2026-09-14",
+      "endDate": "2026-09-16",
+      "dateLabel": "Sep 14",
+      "title": "Outside contractors read and grade real ChatGPT conversations under 'Project Lily', 404 Media reports",
+      "summary": "404 Media reported, based on leaked internal documents and real prompts, that OpenAI uses hundreds of outside contractors to read and rate real ChatGPT users' prompts, sometimes whole conversations, which can include sensitive personal information. Contractors do not see usernames, and OpenAI said it tries to remove personal information before prompts reach reviewers but acknowledged that sensitive details can still get through.",
+      "category": "privacy & surveillance",
+      "status": "confirmed",
+      "tags": [
+        "Leaked Documents",
+        "Lawsuit"
+      ],
+      "response": "OpenAI said it tries to remove personal information before prompts reach reviewers, and acknowledged that sensitive details can still get through.",
+      "sources": [
+        {
+          "label": "404 Media",
+          "url": "https://www.404media.co/inside-project-lily-the-humans-reading-your-chatgpt-chats/"
+        },
+        {
+          "label": "Vredenburgh v. OpenAI OpCo complaint (CourtListener)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.479090/gov.uscourts.cand.479090.1.0.pdf"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-09-16",
+          "note": "ChatGPT users filed a proposed class action, Vredenburgh v. OpenAI OpCo (N.D. Cal., No. 3:26-cv-10527), alleging that OpenAI gave third-party contractors access to users' conversations without telling them.",
+          "sources": [
+            {
+              "label": "Complaint (CourtListener)",
+              "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.479090/gov.uscourts.cand.479090.1.0.pdf"
+            },
+            {
+              "label": "ClaimMoney",
+              "url": "https://claimmoney.com/lawsuits/openai-chatgpt-conversation-review-lawsuit/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "navier-stokes-priority-dispute",
       "date": "2026-09-08",
       "endDate": "2026-09-08",
@@ -956,6 +997,67 @@
             {
               "label": "METR",
               "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apple-sues-openai-trade-secrets-io",
+      "date": "2026-07-10",
+      "endDate": "2026-12-28",
+      "dateLabel": "Jul 10",
+      "title": "Apple sues OpenAI, io Products and two former employees for alleged trade secret theft",
+      "summary": "Apple sued OpenAI, its hardware subsidiary io Products and two former Apple employees in federal court in California, alleging they misappropriated Apple trade secrets to help build competing consumer devices. Apple alleges that former Apple executive Tang Tan, who now leads OpenAI's hardware efforts, copied his work Mac to a personal laptop before leaving and kept accessing confidential files afterwards; OpenAI disputes the allegations.",
+      "category": "legal & copyright",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit",
+        "Disputed Claim"
+      ],
+      "response": "OpenAI called the lawsuit \"careless, aggressive and oddly personal\" in an August 3, 2026 post, disputed Apple's account of events, and argued that former employees inadvertently retained files because of Apple's own access and offboarding practices. In November 2026 it countersued Apple.",
+      "sources": [
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/legal/litigation/apple-sues-openai-alleging-misappropriation-trade-secrets-court-records-show-2026-07-10/"
+        },
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/apple-is-getting-this-wrong/"
+        },
+        {
+          "label": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/28/apple-wins-document-order-against-openai-but-must-narrow-its-searches/"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-11-27",
+          "note": "OpenAI countersued Apple, accusing it of stealing OpenAI trade secrets and discouraging hardware suppliers from working on future OpenAI devices.",
+          "sources": [
+            {
+              "label": "Reuters",
+              "url": "https://www.reuters.com/technology/openai-countersues-apple-stealing-trade-secrets-ft-reports-2026-11-27/"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-01",
+          "note": "In a court filing, Apple said it had identified at least 481 allegedly stolen trade secrets, up from 104 in early August.",
+          "sources": [
+            {
+              "label": "Forbes",
+              "url": "https://www.forbes.com/sites/siladityaray/2026/12/01/apple-accuses-openai-of-stealing-at-least-481-trade-secrets-calls-it-tip-of-the-iceberg/"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "note": "Judge Edward J. Davila partially granted Apple's motion to compel OpenAI and Tang Tan to turn over documents, while ordering Apple to narrow its search terms.",
+          "sources": [
+            {
+              "label": "9to5Mac",
+              "url": "https://9to5mac.com/2026/12/28/apple-wins-document-order-against-openai-but-must-narrow-its-searches/"
             }
           ]
         }
