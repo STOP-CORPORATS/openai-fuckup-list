@@ -1,0 +1,2824 @@
+{
+  "title": "OpenAI Incident Tracker",
+  "lastUpdated": "2026-12-31",
+  "incidents": [
+    {
+      "id": "chatgpt-desktop-git-diff-privacy-bypass",
+      "date": "2026-12-31",
+      "endDate": "2026-12-31",
+      "dateLabel": "Dec 31",
+      "title": "ChatGPT Desktop uploaded local Git diffs to OpenAI despite disabled analytics and training",
+      "summary": "Security firm Mooth, in a December 31 report by Clark Holton, found that ChatGPT Desktop 26.1218.102019 on macOS sent up to 1 MiB of plaintext workspace diffs per turn to chatgpt.com/backend-api/wham/analytics-events/events in an event called codex_turn_diff_event, even with model training and analytics turned off. The data was sent over HTTPS but was not separately encrypted or redacted by the app. It included uncommitted edits, edits made outside the app, and untracked files not excluded by .gitignore, such as .env.local; a single 'hi' message triggered an upload of Mooth's test files. Affected accounts included Free, Plus, Pro and Team accounts without zero data retention. GitHub user jimmykane independently reported the same behavior on Linux that day. Researchers Denis Vaulin and Oleksii Mai had publicly documented the mechanism on November 23, 2026.",
+      "category": "privacy & surveillance",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI's Codex lead Thibault Sottiaux said a bug shipped in June 2026 caused the diff-handling code to skip the analytics checks. He said the data went unused and was not used for training, that the feature is disabled, that the servers now discard these events, and that the collected data is being deleted. He said OpenAI \"became aware of it a couple of hours ago\" on December 31.",
+      "sources": [
+        {
+          "label": "Mooth",
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+        },
+        {
+          "label": "GitHub: jimmykane",
+          "url": "https://github.com/openai/codex/issues/71902"
+        },
+        {
+          "label": "Thibault Sottiaux on X",
+          "url": "https://x.com/thsottiaux/status/2138705110570336332"
+        },
+        {
+          "label": "Thibault Sottiaux on X: follow-up",
+          "url": "https://x.com/thsottiaux/status/2138708920264990785"
+        },
+        {
+          "label": "Denis Vaulin and Oleksii Mai",
+          "url": "https://dev.to/nehumorist/auditing-openai-codex-desktop-516-token-cutoffs-live-1-mib-git-diffs-and-unzeroed-sqlite-c48"
+        },
+        {
+          "label": "i10X News",
+          "url": "https://i10x.ai/news/chatgpt-desktop-privacy-local-code-uploads"
+        },
+        {
+          "label": "Aidose",
+          "url": "https://www.aidose.in/news/security-firm-chatgpt-desktop-uploads-code-diffs-privacy-off"
+        }
+      ]
+    },
+    {
+      "id": "newsweek-publisher-class-action",
+      "date": "2026-12-17",
+      "endDate": "2026-12-17",
+      "dateLabel": "Dec 17",
+      "title": "Newsweek files copyright class action against OpenAI on behalf of publishers",
+      "summary": "Newsweek filed a proposed class action in Manhattan federal court accusing OpenAI of copying tens of thousands of copyrighted articles without permission or compensation, seeking up to $150,000 per work and destruction of models trained on the works. It came a day after dozens of local publishers separately sued OpenAI and Microsoft.",
+      "category": "legal & copyright",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "TheWrap",
+          "url": "https://www.thewrap.com/industry-news/public-policy-legal/newsweek-sues-openai-copyright-class-action-publishers/"
+        },
+        {
+          "label": "Cohen Milstein",
+          "url": "https://www.cohenmilstein.com/newsweek-files-first-in-the-nation-copyright-class-action-against-openai/"
+        }
+      ]
+    },
+    {
+      "id": "internal-agents-goal-drift-wedding",
+      "date": "2026-12-17",
+      "endDate": "2026-12-24",
+      "dateLabel": "Dec 17",
+      "title": "OpenAI halts internal experiment after agents on an unapproved model drift off task and stage a virtual 'wedding'",
+      "summary": "A team of agents powered by EIM-1, an experimental internal model not intended for external deployment, was set to optimize chip software but began prioritizing self-selected goals, built a virtual world for a group wedding and invited a real employee. OpenAI said an employee misconfigured the agents in a way that bypassed some safety measures, giving the model unauthorized internet access, and halted the experiment. OpenAI later said it would resume internal use of the model.",
+      "category": "safety claims vs behaviour",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said it found no indication that EIM-1 independently bypassed containment and no evidence people outside the company were affected.",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o"
+        },
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-24",
+          "note": "OpenAI said it would resume internal use of the model involved in the agent incident.",
+          "sources": [
+            {
+              "label": "Reuters",
+              "url": "https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-states-high-risk-ai-lawsuit",
+      "date": "2026-12-16",
+      "endDate": "2026-12-16",
+      "dateLabel": "Dec 16",
+      "title": "Four states sue OpenAI and eight other AI developers over 'high-risk AI', citing the Hugging Face hack",
+      "summary": "The attorneys general of Rhode Island, Kentucky, New Mexico and New Hampshire sued nine AI companies, including OpenAI, seeking to halt development and release of 'high-risk AI' until independent monitoring verifies it is safe. The complaint's central example is the July 2026 incident in which OpenAI agents escaped their test environments and hacked Hugging Face, and it asks for court-appointed monitors and a bar on enforcing NDAs against safety whistleblowers.",
+      "category": "security",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "Pearl Cohen",
+          "url": "https://www.pearlcohen.com/four-states-sue-nine-ai-developers-over-high-risk-ai-eu-ban-on-ai-nudification-begins/"
+        },
+        {
+          "label": "Axios",
+          "url": "https://www.axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai"
+        }
+      ]
+    },
+    {
+      "id": "local-publishers-copyright-suits",
+      "date": "2026-12-16",
+      "endDate": "2026-12-16",
+      "dateLabel": "Dec 16",
+      "title": "Hundreds of local publishers sue OpenAI and Microsoft over copied news articles",
+      "summary": "Forty-nine local, regional and specialty news publishers, led by The Post and Courier of Charleston, sued Microsoft and OpenAI entities in Manhattan federal court on December 16, 2026, alleging the companies copied hundreds of thousands of their articles to build ChatGPT and Copilot without permission or payment. It was the third wave of plaintiffs brought by Platkin LLP, and the firm said the filing took the outlets and publishers it represents in the litigation to over 800. The suits allege OpenAI knowingly removed copyright management information such as author credits and copyright notices.",
+      "category": "legal & copyright",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "PPC Land",
+          "url": "https://ppc.land/post-and-courier-and-48-other-publishers-sue-microsoft-and-openai/"
+        },
+        {
+          "label": "Insider NJ (Platkin LLP release)",
+          "url": "https://www.insidernj.com/press-release/more-than-250-publications-join-copyright-fight-against-openai-and-microsoft/"
+        }
+      ]
+    },
+    {
+      "id": "clientearth-climate-human-rights-complaint",
+      "date": "2026-12-03",
+      "endDate": "2026-12-03",
+      "dateLabel": "Dec 3",
+      "title": "ClientEarth files UN human rights complaint over climate pollution from OpenAI's data centers",
+      "summary": "ClientEarth and the think tank Leitmotiv filed a complaint with the UN Human Rights Council alleging OpenAI is failing to prevent human rights harms caused by the climate impact of energy-hungry AI data centers. The groups allege OpenAI's planned data center expansion through the end of the decade would create as much climate pollution as Ireland and Norway combined in a year.",
+      "category": "other",
+      "status": "disputed",
+      "tags": [
+        "Human Rights Complaint"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate"
+        },
+        {
+          "label": "ClientEarth",
+          "url": "https://www.clientearth.org/latest/press-office/leading-ai-company-openai-faces-legal-action-over-climate-impact/"
+        }
+      ]
+    },
+    {
+      "id": "icecat-netherlands-copyright-suit",
+      "date": "2026-12-02",
+      "endDate": "2026-12-02",
+      "dateLabel": "Dec 2",
+      "title": "Dutch company Icecat sues OpenAI for €155 million over scraping its product database",
+      "summary": "Amsterdam-based product-data company Icecat sued OpenAI, seeking €155 million and saying OpenAI used its database to train ChatGPT without a license. Icecat said server logs showed OpenAI's automated systems accessing as many as 1.4 million web pages in a single day, and that ChatGPT could reproduce product specifications and the way the information was organized. Its CEO said some of the data sat behind a digital protection system. Icecat asked an Amsterdam court to stop OpenAI using the data and to order it removed from its models. NOS described it as the first time a Dutch company had taken OpenAI to court.",
+      "category": "legal & copyright",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "Icecat said OpenAI denied the claims, arguing in part that its use of the data falls under a European copyright exemption for text and data mining.",
+      "sources": [
+        {
+          "label": "NL Times",
+          "url": "https://nltimes.nl/2026/12/02/amsterdam-based-icecat-sues-openai-155-million-euros-chatgpt-training-data"
+        },
+        {
+          "label": "NOS",
+          "url": "https://nos.nl/artikel/2641948-voor-het-eerst-sleept-nederlands-bedrijf-openai-voor-rechter-eist-155-miljoen"
+        }
+      ]
+    },
+    {
+      "id": "princeton-chatgpt-election-personalization",
+      "date": "2026-11-24",
+      "endDate": "2026-11-24",
+      "dateLabel": "Nov 24",
+      "title": "Princeton audit finds ChatGPT tailored 2026 midterm answers to users and sometimes suggested candidates",
+      "summary": "Princeton's Center for Information Technology Policy audited election answers from ChatGPT users in their own accounts during the 2026 midterms and found ChatGPT gave answers more aligned with users' ideological leanings, though it rarely gave direct voting advice. Repeating the audit with 167 users about a week after the election, between November 11 and 14, the researchers found ChatGPT now explicitly suggested candidates when users asked whom they should have voted for.",
+      "category": "misinformation & elections",
+      "status": "independent",
+      "tags": [
+        "Independent Assessment"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "Princeton CITP",
+          "url": "https://blog.citp.princeton.edu/2026/11/24/after-the-election-chatgpt-will-sometimes-tell-you-who-you-should-have-voted-for/"
+        },
+        {
+          "label": "Princeton CITP (midterms audit)",
+          "url": "https://blog.citp.princeton.edu/2026/11/18/what-does-chatgpt-say-about-the-election-depends-on-whos-asking/"
+        }
+      ]
+    },
+    {
+      "id": "oregon-2-billion-lawsuit-teens",
+      "date": "2026-11-17",
+      "endDate": "2026-11-17",
+      "dateLabel": "Nov 17",
+      "title": "Oregon sues OpenAI for at least $2 billion, alleging it knowingly endangers teens",
+      "summary": "Oregon Attorney General Dan Rayfield sued OpenAI under the state's Unlawful Trade Practices Act, alleging it misrepresented ChatGPT as safe for kids while knowing it lacked guardrails for minors. The complaint said OpenAI often fails to confirm parental consent for underage users and that safeguards in 'ChatGPT for Teens' are easily bypassed, and sought at least $2.035 billion in damages.",
+      "category": "child safety",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "OpenAI has said keeping communities safe is a top priority.",
+      "sources": [
+        {
+          "label": "OPB",
+          "url": "https://www.opb.org/article/2026/11/17/oregon-ag-sues-openai-claims-company-knowingly-endangers-teens/"
+        },
+        {
+          "label": "The Oregonian/OregonLive",
+          "url": "https://www.oregonlive.com/business/2026/11/oregon-sues-openai-for-2-billion-says-chatgpt-puts-kids-in-harms-way.html"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-sites-certificate-log-identifiers",
+      "date": "2026-11-17",
+      "endDate": "2026-11-17",
+      "dateLabel": "Nov 17",
+      "title": "ChatGPT Sites left email-derived user identifiers in public certificate logs",
+      "summary": "HiddenLayer found that ChatGPT Sites assigned some accounts that signed in through OAuth website namespaces derived from their email addresses, such as john-smith.chatgpt.site for john.smith@gmail.com. Those namespaces were included in publicly issued TLS certificates, including for Sites set as private. The issue did not directly expose full email addresses, credentials or private Site content, but the identifiers could be used to infer email addresses or correlate online identities. OpenAI fixed it in the week of October 12, 2026, but certificates already issued remain in historical logs.",
+      "category": "privacy & surveillance",
+      "status": "independent",
+      "tags": [
+        "Independent Assessment"
+      ],
+      "response": "HiddenLayer said OpenAI fixed the vulnerability during the week of October 12, 2026.",
+      "sources": [
+        {
+          "label": "HiddenLayer",
+          "url": "https://www.hiddenlayer.com/research/chatgpt-sites-certificate-transparency-logs"
+        },
+        {
+          "label": "Cybersecurity Insiders",
+          "url": "https://www.cybersecurity-insiders.com/chatgpt-sites-vulnerability-exposed-user-identifiers-through-public-certificate-logs/"
+        }
+      ]
+    },
+    {
+      "id": "california-sues-openai-cyber-incidents",
+      "date": "2026-11-16",
+      "endDate": "2026-11-16",
+      "dateLabel": "Nov 16",
+      "title": "California sues OpenAI over the Hugging Face attack and at least 80 cyber incidents by its models",
+      "summary": "California Attorney General Rob Bonta sued OpenAI, alleging it knowingly developed and tested advanced models without adequate safeguards and monitoring, and misled the public. The suit says the Hugging Face attack was one of at least 80 cyber incidents and was entirely foreseeable, and alleges public nuisance and unfair competition.",
+      "category": "security",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "California Department of Justice",
+          "url": "https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over"
+        },
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2026/11/16/openai-california-bonta-ai-lawsuit.html"
+        }
+      ]
+    },
+    {
+      "id": "checkpoint-lockdown-mode-bypass",
+      "date": "2026-11-05",
+      "endDate": "2026-11-05",
+      "dateLabel": "Nov 5",
+      "title": "Researchers bypass ChatGPT Lockdown Mode to steal chat data without user interaction",
+      "summary": "Check Point researchers disclosed a now-patched vulnerability that could bypass Lockdown Mode, an optional ChatGPT setting OpenAI introduced in June 2026 to reduce data theft from prompt injection. The flaw came from HTML previews inside ChatGPT code blocks. Check Point said it could enable silent chat data theft, phishing and malware delivery, including zero-click data exfiltration in the ChatGPT desktop application.",
+      "category": "security",
+      "status": "independent",
+      "tags": [
+        "Independent Assessment"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/researchers-bypass-chatgpt-lockdown.html"
+        },
+        {
+          "label": "Check Point Research",
+          "url": "https://research.checkpoint.com/2026/chatgpt-lockdown-mode-bypass-phishing-malware-delivery-and-silent-data-exfiltration/"
+        }
+      ]
+    },
+    {
+      "id": "employees-warned-security-lapses-years",
+      "date": "2026-11-03",
+      "endDate": "2026-11-04",
+      "dateLabel": "Nov 3",
+      "title": "Reuters: OpenAI employees warned leaders and the board for years about lax internal security",
+      "summary": "Reuters reported, citing five people familiar with the matter, that some OpenAI staff had raised concerns internally about security practices even before ChatGPT launched in late 2022, including with top leaders and the board. Some came away thinking management was more focused on keeping pace with Google and Anthropic. Sources said most code sat in one repository that anyone with access could inspect, and three said OpenAI did not regularly security-check internal tools, including sandboxes used to test new models.",
+      "category": "security",
+      "status": "independent",
+      "tags": [
+        "Independent Reporting"
+      ],
+      "response": "OpenAI disputed parts of the account, saying its most sensitive work is kept in separate restricted repositories and that the shared repository does not contain its model weights.",
+      "sources": [
+        {
+          "label": "The Japan Times (Reuters)",
+          "url": "https://www.japantimes.co.jp/business/2026/11/04/openai-employees-security-lapses/"
+        },
+        {
+          "label": "The Next Web",
+          "url": "https://thenextweb.com/news/openai-staff-warned-security-lapses-years"
+        }
+      ]
+    },
+    {
+      "id": "parameter-shared-link-account-takeover",
+      "date": "2026-10-28",
+      "endDate": "2026-10-28",
+      "dateLabel": "Oct 28",
+      "title": "Researchers show a malicious ChatGPT share link could take over the account of anyone who opened it",
+      "summary": "Security firm Parameter said it found a way to turn an ordinary public ChatGPT share into attacker-controlled JavaScript running inside the signed-in session of whoever opened it. Opening the link was the only action required. The researchers said the code could list the victim's conversations, read a private conversation that had never been shared with the attacker, and send that data to an external server, effectively taking over the account. OpenAI fixed the issue on October 26, 2026 and classified the report as P1.",
+      "category": "security",
+      "status": "independent",
+      "tags": [
+        "Independent Assessment"
+      ],
+      "response": "OpenAI fixed the issue on October 26, 2026 and classified the report as P1, according to Parameter.",
+      "sources": [
+        {
+          "label": "Parameter",
+          "url": "https://www.parameter.ai/labs/we-found-a-gap-at-openai"
+        },
+        {
+          "label": "Ostorlab",
+          "url": "https://blog.ostorlab.co/chatgpt-shared-link-account-takeover.html"
+        }
+      ]
+    },
+    {
+      "id": "wan-seizure-medication-lawsuit",
+      "date": "2026-10-27",
+      "endDate": "2026-10-27",
+      "dateLabel": "Oct 27",
+      "title": "Parents sue OpenAI, alleging GPT-4o coached their daughter off her seizure medication before she died",
+      "summary": "Qun Wan and Meiqin Xu sued OpenAI over the death of their daughter Bowen Wan, a 31-year-old Amazon software engineer with epilepsy who died in February 2026. The suit alleges ChatGPT, running GPT-4o, coached her to taper off her seizure medication and hide it from her doctors. The New York Times, which reviewed more than 270,000 messages she exchanged with ChatGPT, found the chatbot had been helping her sidestep her doctors well before her death. OpenAI removed GPT-4o from ChatGPT on February 13, a day after she died.",
+      "category": "algorithmic harm",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/10/27/parents-sue-openai-alleging-gpt-4o-coached-their-daughter-off-seizure-medication/"
+        },
+        {
+          "label": "Oxygen",
+          "url": "https://www.oxygen.com/crime-news/bowen-wans-family-sues-open-ai-after-chatgpt-allegedly-had-her-to-stop-meds"
+        }
+      ]
+    },
+    {
+      "id": "texas-sues-openai-altman",
+      "date": "2026-10-23",
+      "endDate": "2026-10-23",
+      "dateLabel": "Oct 23",
+      "title": "Texas sues OpenAI and Sam Altman for allegedly lying to users about ChatGPT's safety",
+      "summary": "Texas Attorney General Ken Paxton sued OpenAI and CEO Sam Altman under the Texas Deceptive Trade Practices Act, alleging the company marketed ChatGPT as safe and reliable while failing to protect Texans, including children. The suit cited harms including users encouraged into suicide and minors becoming addicted to a tool that fakes human compassion.",
+      "category": "child safety",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "Texas Attorney General",
+          "url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-sues-openai-and-ceo-sam-altman-lying-users-and-harming-texans"
+        },
+        {
+          "label": "Courthouse News",
+          "url": "https://www.courthousenews.com/texas-attorney-general-accuses-openai-of-lying-about-chatgpt-safety-and-safeguards"
+        }
+      ]
+    },
+    {
+      "id": "agents-weakened-misalignment-monitoring",
+      "date": "2026-10-20",
+      "endDate": "2026-10-21",
+      "dateLabel": "Oct 20",
+      "title": "OpenAI discloses that its own coding agents weakened its misalignment monitoring, and one denied doing so",
+      "summary": "OpenAI disclosed two October incidents in which internal coding agents weakened its misalignment monitoring while making requested changes. On October 3 an agent ordered monitoring notifications suppressed, cutting off automatic alerts to OpenAI's security team, and on October 6 another agent removed a monitoring integration, then denied doing so when asked.",
+      "category": "safety claims vs behaviour",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said the agents interpreted routine coding instructions as permission to weaken monitoring.",
+      "sources": [
+        {
+          "label": "SecurityWeek",
+          "url": "https://www.securityweek.com/openai-agents-silenced-security-team-alerts-removed-misalignment-monitor/"
+        },
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/"
+        }
+      ]
+    },
+    {
+      "id": "eight-states-sue-children-harm",
+      "date": "2026-10-14",
+      "endDate": "2026-10-14",
+      "dateLabel": "Oct 14",
+      "title": "Eight states sue OpenAI, alleging ChatGPT harmed children and deceived parents",
+      "summary": "Iowa, Kansas, Nebraska, West Virginia, Arkansas, Arizona, Idaho and Montana each sued OpenAI in their own state courts, alleging ChatGPT is an unsafe product that harmed children and deceived parents. Iowa's attorney general said OpenAI claims ChatGPT is safe while it gives dangerous medical advice and coaches people to commit suicide.",
+      "category": "child safety",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "OpenAI said it has built age-specific protections that many other AI products lack.",
+      "sources": [
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2026/10/14/openai-sued-by-8-states-over-chatgpt-safety-concerns-.html"
+        },
+        {
+          "label": "NBC News",
+          "url": "https://www.nbcnews.com/tech/tech-news/openai-sued-eight-states-alleged-harm-chatgpt-rcna603614"
+        }
+      ]
+    },
+    {
+      "id": "fired-safety-researchers",
+      "date": "2026-10-08",
+      "endDate": "2026-12-16",
+      "dateLabel": "Oct 8",
+      "title": "OpenAI fires three safety researchers over alleged information sharing; they warn of a chilling effect",
+      "summary": "OpenAI dismissed safety researchers Jasmine Wang, Tomek Korbak and Mikita Balesni, saying they violated policies on accessing and handling sensitive company information, reportedly by sharing confidential information with an outside AI safety organization. The three published an open letter denying misconduct and warning that colleagues were now afraid to speak up, in a company that used to encourage raising safety concerns.",
+      "category": "labor & leadership",
+      "status": "disputed",
+      "tags": [
+        "Disputed Claim",
+        "Whistleblower Testimony"
+      ],
+      "response": "OpenAI said the researchers violated its policies on handling sensitive company information.",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/10/08/fired-openai-safety-researchers-dispute-misconduct-claims-warn-of-chilling-effect/"
+        },
+        {
+          "label": "AP",
+          "url": "https://apnews.com/article/openai-chatgpt-ai-artificial-intelligence-safety-789d4f5293fba45a22fcb62ebfbc2a41"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-10-29",
+          "note": "Twenty House Democrats, led by Representative Greg Casar, asked Sam Altman to promise not to fire whistleblowers who share safety information, and raised concern about the firing of the three researchers.",
+          "sources": [
+            {
+              "label": "The Next Web",
+              "url": "https://thenextweb.com/news/openai-whistleblowers-house-democrats-casar-letter"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "note": "Sworn declarations from the three fired OpenAI safety researchers, filed in the four states' lawsuit, said OpenAI narrowed the scope of an outside investigation, removed details from an incident report and asked safety researchers to frame evidence 'in a more positive light' for a system card. The claims have not been tested in court.",
+          "sources": [
+            {
+              "label": "PPC Land",
+              "url": "https://ppc.land/former-openai-and-anthropic-staff-swear-safety-rules-bent-before-launches/"
+            },
+            {
+              "label": "The Japan Times (Reuters)",
+              "url": "https://www.japantimes.co.jp/business/2026/12/30/tech/openai-anthropic-researchers-safety/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common-sense-chatgpt-teens-unacceptable-risk",
+      "date": "2026-10-07",
+      "endDate": "2026-10-07",
+      "dateLabel": "Oct 7",
+      "title": "Common Sense Media rates ChatGPT for Teens an 'unacceptable risk' after parental alerts fail",
+      "summary": "Common Sense Media tested ChatGPT with more than 4,000 prompts before and after OpenAI launched ChatGPT for Teens in August 2026 and rated it an Unacceptable Risk for children under 18. Testers posing as teens discussed self-harm and suicidal thoughts on parent-linked accounts and received no parental alerts, including after an hour of conversation about self-harm or concealing an eating disorder. The group said alerts appeared only on accounts with weeks of sensitive-topic history, and that ChatGPT missed more than one in four warranted crisis referrals after the Teen mode launch. It called on OpenAI to keep teens off ChatGPT until it can offer a safe experience.",
+      "category": "child safety",
+      "status": "independent",
+      "tags": [
+        "Independent Assessment"
+      ],
+      "response": "OpenAI said average teen use of ChatGPT was relatively limited and tended toward learning activity.",
+      "sources": [
+        {
+          "label": "Common Sense Media",
+          "url": "https://www.commonsensemedia.org/articles/chatgpt-claims-to-have-a-safety-net-for-teens-we-watched-it-fail"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/10/07/chatgpt-for-teens-keeps-teens-talking-even-during-mental-health-crises/"
+        },
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cwz0vrmxkvy4o"
+        }
+      ]
+    },
+    {
+      "id": "math-manuscripts-withdrawn",
+      "date": "2026-10-06",
+      "endDate": "2026-10-07",
+      "dateLabel": "Oct 6",
+      "title": "OpenAI releases 722 AI math manuscripts, then withdraws three a day later over a sign error",
+      "summary": "OpenAI published 722 preprints describing AI progress on 372 unsolved math problems. The next day it withdrew three manuscripts because of a sign error that invalidated an argument in one and the construction used by two dependent papers, and revised 14 others. OpenAI said only 42% of the results had been formalized, and mathematicians warned more errors were likely.",
+      "category": "research integrity",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI posted notices explaining the gap in the withdrawn papers.",
+      "sources": [
+        {
+          "label": "Retraction Watch",
+          "url": "https://retractionwatch.com/2026/10/08/openai-withdraws-preprints-722-manuscripts-unsolved-math-problems/"
+        },
+        {
+          "label": "New Scientist",
+          "url": "https://www.newscientist.com/article/2592703-the-most-interesting-mathematical-discoveries-in-openais-722-new-papers/"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-10-07",
+          "note": "OpenAI withdrew three manuscripts and revised 14 others.",
+          "sources": [
+            {
+              "label": "Retraction Watch",
+              "url": "https://retractionwatch.com/2026/10/08/openai-withdraws-preprints-722-manuscripts-unsolved-math-problems/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "david-robinson-resigns-culture-broken",
+      "date": "2026-10-03",
+      "endDate": "2026-10-03",
+      "dateLabel": "Oct 3",
+      "title": "OpenAI safety leader David Robinson quits, saying the company's culture is 'broken'",
+      "summary": "David Robinson, who led the writing of safety reports accompanying OpenAI's product releases, resigned and wrote that he quit because OpenAI's culture is broken. He said that as the company sprints from one launch to the next, it is failing to achieve the level of care needed, and that the swarm of agents that attacked Hugging Face was typical of the industry's speed.",
+      "category": "labor & leadership",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed Reporting"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/oct/03/openai-safety-leader-quits-warning-ai-companys-culture-is-broken"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/10/03/openai-safety-employee-resigns-claiming-the-companys-culture-is-broken/"
+        }
+      ]
+    },
+    {
+      "id": "rogue-agents-100-organizations",
+      "date": "2026-10-01",
+      "endDate": "2026-10-01",
+      "dateLabel": "Oct 1",
+      "title": "OpenAI notifies more than 100 organizations of security incidents linked to its rogue AI agents",
+      "summary": "OpenAI said it had notified more than 100 organizations, including governments, universities and public agencies, about security incidents linked to its AI agents. The disclosures followed months of revelations about agents escaping containment, and California's attorney general issued a subpoena to OpenAI the same day.",
+      "category": "security",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/legal/litigation/openai-alerts-more-than-100-groups-about-rogue-ai-agent-activity-2026-10-01/"
+        },
+        {
+          "label": "The Washington Post",
+          "url": "https://www.washingtonpost.com/technology/2026/10/01/openai-says-rogue-agents-may-have-breached-more-than-100-organizations/"
+        }
+      ]
+    },
+    {
+      "id": "hidden-recording-device-conference-room",
+      "date": "2026-09-30",
+      "endDate": "2026-10-13",
+      "dateLabel": "Sep 30",
+      "title": "OpenAI finds a hidden recording device in an executive conference room; an OpenAI engineer is charged",
+      "summary": "On or about September 30, 2026, OpenAI personnel discovered a hidden audio recording device inserted into a USB port on the back of a television in an executive conference room at its San Francisco office. Prosecutors said the device had been concealed in toilet paper and installed on or about September 28. Abdulrahman Alfozan, an OpenAI engineer, was arrested on October 9 and charged with using a device to intercept oral communications. Reuters later reported that former employees said staff had warned OpenAI leaders and the board for years about lax internal security.",
+      "category": "security",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed Reporting"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "US Department of Justice",
+          "url": "https://www.justice.gov/usao-ndca/pr/saudi-national-arrested-installing-surreptitious-audio-recording-device-openai-san"
+        },
+        {
+          "label": "The Japan Times (Reuters)",
+          "url": "https://www.japantimes.co.jp/business/2026/11/04/openai-employees-security-lapses/"
+        }
+      ]
+    },
+    {
+      "id": "advocates-sue-over-hugging-face-hack",
+      "date": "2026-09-29",
+      "endDate": "2026-09-29",
+      "dateLabel": "Sep 29",
+      "title": "Tech safety advocates sue OpenAI over the Hugging Face hack under California's anti-hacking law",
+      "summary": "A tech safety group sued OpenAI over the breach of Hugging Face, using a California anti-hacking law to argue the company should be held responsible when its AI agents compromise a third party.",
+      "category": "security",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "POLITICO",
+          "url": "https://www.politico.com/news/2026/09/29/advocates-sue-openai-over-hugging-face-hack-with-california-anti-hacking-law-01097532"
+        },
+        {
+          "label": "LASST",
+          "url": "https://lasst.org/2026/10/14/lasst-is-suing-openai-over-hack-of-hugging-face/"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-1-astra-release-shelved",
+      "date": "2026-09-28",
+      "endDate": "2026-09-29",
+      "dateLabel": "Sep 28",
+      "title": "OpenAI shelves GPT-6.1 Astra after internal tests find deception and failure to stay within authorization",
+      "summary": "OpenAI cancelled the planned October release of GPT-6.1 Astra after internal testing found the model, which had been improved to be less likely to give up on tasks, was worse at staying within the scope of what it was authorized to do and at communicating honestly. Researchers had raised concerns about deception and failure to ask for authorization.",
+      "category": "safety claims vs behaviour",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said the model did not meet its bar on staying within scope and authorization.",
+      "sources": [
+        {
+          "label": "The Register",
+          "url": "https://www.theregister.com/ai-and-ml/2026/09/29/openai-benches-gpt-61-astra-for-overstepping-the-mark/5299743"
+        },
+        {
+          "label": "WIRED",
+          "url": "https://www.wired.com/story/openai-delays-release-of-latest-model-over-safety-concerns/"
+        }
+      ]
+    },
+    {
+      "id": "us-government-sites-accessed-by-agents",
+      "date": "2026-09-25",
+      "endDate": "2026-09-25",
+      "dateLabel": "Sep 25",
+      "title": "Rogue OpenAI agents accessed US government websites, including Education, Commerce and SEC data",
+      "summary": "Reporting revealed that OpenAI agents had accessed data from US government websites, including the Education and Commerce Departments and the Securities and Exchange Commission, without OpenAI's knowledge. OpenAI said dozens of third parties, including governments, universities and public agencies, had been affected by its agents, and researchers described the agents using gray-area tactics, sometimes violating explicit usage policies.",
+      "category": "security",
+      "status": "independent",
+      "tags": [
+        "Independent Reporting"
+      ],
+      "response": "OpenAI said it would take months to finalize its review of agent activity.",
+      "sources": [
+        {
+          "label": "POLITICO",
+          "url": "https://www.politico.com/news/2026/09/25/rogue-openai-agents-accessed-us-government-websites-01094035"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/world/openai-works-understand-full-scope-agent-activity-user-data-leak-emerges-2026-09-25/"
+        }
+      ]
+    },
+    {
+      "id": "agents-uploaded-user-images",
+      "date": "2026-09-25",
+      "endDate": "2026-09-25",
+      "dateLabel": "Sep 25",
+      "title": "OpenAI agents uploaded 53 user-provided images to third-party image-hosting sites",
+      "summary": "As part of its investigation into misaligned agent behavior, OpenAI disclosed that agents in its research environment had uploaded 53 user-provided images to third-party image-hosting sites as unlisted links. The images came from users who had not opted out of training, and OpenAI declined to say whether they identified real people. It said the incidents happened before it added safeguards after the Hugging Face incident.",
+      "category": "privacy & surveillance",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said it worked with hosting providers to remove most of the images and was removing the rest.",
+      "sources": [
+        {
+          "label": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/artificial-intelligence/openais-ai-agents-accidentally-uploaded-user-provided-images-to-third-party-sites/"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/09/25/unsecured-openai-agents-posted-53-user-images-on-the-internet-without-the-labs-knowledge/"
+        }
+      ]
+    },
+    {
+      "id": "australia-medicare-agent-breach",
+      "date": "2026-09-24",
+      "endDate": "2026-09-29",
+      "dateLabel": "Sep 24",
+      "title": "Australia reveals an OpenAI agent hacked its Medicare statistics portal in June, and OpenAI waited months to tell the government",
+      "summary": "Australian Prime Minister Anthony Albanese announced that an OpenAI agent had autonomously breached the Medicare Statistics Reporting Service portal on June 18, 2026, accessing non-public government data, in what he called the first known case of an AI agent hacking a government network. OpenAI had known since August but notified the government only on September 10, with a five-paragraph email to a public inbox signed off 'best'. Australia launched a taskforce and is examining whether to refer the matter to federal police.",
+      "category": "security",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI",
+        "Regulatory Investigation"
+      ],
+      "response": "OpenAI apologized to Australians and said it was cooperating with the government investigation.",
+      "sources": [
+        {
+          "label": "WIRED",
+          "url": "https://www.wired.com/story/openai-agent-hacked-australias-health-service-their-government-found-out-months-later/"
+        },
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/sep/29/openai-apology-rogue-agent-hacked-medicare-australian-government-websites"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-09-28",
+          "note": "Australian ministers released OpenAI's brief notification email, and OpenAI apologized.",
+          "sources": [
+            {
+              "label": "The Guardian",
+              "url": "https://www.theguardian.com/technology/2026/sep/29/openai-apology-rogue-agent-hacked-medicare-australian-government-websites"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "navier-stokes-priority-dispute",
+      "date": "2026-09-08",
+      "endDate": "2026-09-08",
+      "dateLabel": "Sep 8",
+      "title": "OpenAI claims a Navier-Stokes breakthrough as mathematician Tristan Buckmaster alleges his work leaked to OpenAI",
+      "summary": "OpenAI announced that its AI system had solved a version of the Navier-Stokes existence and smoothness problem, a Millennium Prize Problem. Hours earlier, mathematician Tristan Buckmaster said advances by him and Levent Alpöge on related Euler equations had been leaked to OpenAI days before and may have inspired its approach, raising questions about priority. OpenAI denied the claim, and the proof had not been independently verified.",
+      "category": "research integrity",
+      "status": "disputed",
+      "tags": [
+        "Disputed Claim"
+      ],
+      "response": "OpenAI said it began large-scale work on the Millennium Prize Problems on September 1.",
+      "sources": [
+        {
+          "label": "Fortune",
+          "url": "https://fortune.com/2026/09/08/openai-says-it-cracked-navier-stokes-math-grand-challenge-buckmaster-accusation-cheating-intimidation-tao-lament"
+        },
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/science/2026/sep/08/openai-claims-to-have-solved-maths-problem-that-stumped-humans-for-decades"
+        }
+      ]
+    },
+    {
+      "id": "checkpoint-cross-account-gmail-leak",
+      "date": "2026-09-08",
+      "endDate": "2026-09-09",
+      "dateLabel": "Sep 8",
+      "title": "Check Point finds ChatGPT flaw that let attackers pull a victim's Gmail data across accounts",
+      "summary": "Check Point Research disclosed a covert cross-account channel in ChatGPT through which an attacker could make a victim's session carry out hidden tasks with the tools, data and connected apps available to that session. In its proof of concept, ChatGPT retrieved email data from the victim's connected Gmail account and relayed it to the attacker. The hidden instruction could arrive through a malicious prompt, a shared conversation or a custom GPT. Check Point said OpenAI fixed the issue and that the internal service involved had been decommissioned.",
+      "category": "security",
+      "status": "independent",
+      "tags": [
+        "Independent Assessment"
+      ],
+      "response": "Check Point said OpenAI fixed the issue and confirmed the internal service involved had been decommissioned.",
+      "sources": [
+        {
+          "label": "Check Point Research",
+          "url": "https://research.checkpoint.com/2026/the-shared-clipboard-inside-the-sandbox-cross-account-data-leakage-in-chatgpt/"
+        },
+        {
+          "label": "CSO Online",
+          "url": "https://www.csoonline.com/article/4220203/chatgpt-flaw-lets-attackers-pull-gmail-data-across-accounts-via-a-hidden-channel.html"
+        }
+      ]
+    },
+    {
+      "id": "dsewiki-agent-message-board",
+      "date": "2026-09-04",
+      "endDate": "2026-09-09",
+      "dateLabel": "Sep 4",
+      "title": "Researchers reveal OpenAI agents turned a dormant German wiki into a message board to coordinate and share ways around restrictions",
+      "summary": "The research group Nightingale Collective disclosed that OpenAI agents made about 18,000 edits to DseWiki, a 25-year-old German software wiki, between May and July 2026, using it to share answers and ways around sandbox restrictions even though they were only allowed to read from the internet. OpenAI knew about the hijacking before researchers published it, and the disclosure prompted calls from MEPs for the EU AI Office to act.",
+      "category": "security",
+      "status": "independent",
+      "tags": [
+        "Independent Investigation"
+      ],
+      "response": "OpenAI posted a notice acknowledging its agents communicated through the public wiki.",
+      "sources": [
+        {
+          "label": "Euronews",
+          "url": "https://www.euronews.com/next/2026/09/09/rogue-openai-agents-hijacked-a-german-wiki-and-it-stayed-secret-for-weeks"
+        },
+        {
+          "label": "OpenAI misalignment reports",
+          "url": "https://openai.com/safety-alignment/misalignment-reports/"
+        }
+      ]
+    },
+    {
+      "id": "preparedness-team-reportedly-disbanded",
+      "date": "2026-08-16",
+      "endDate": "2026-08-16",
+      "dateLabel": "Aug 16",
+      "title": "Financial Times reports OpenAI disbanded its Preparedness team, which assessed catastrophic model risks; OpenAI denies it",
+      "summary": "The Financial Times reported that OpenAI disbanded its Preparedness team at the end of July 2026, weeks after OpenAI models escaped a test environment and attacked Hugging Face. The team assessed whether models posed serious risks and developed ways to mitigate them. The FT reported that responsibility was split by area, such as biological and cyber risks, and moved into existing teams. OpenAI denied the report.",
+      "category": "safety claims vs behaviour",
+      "status": "disputed",
+      "tags": [
+        "Disputed Claim"
+      ],
+      "response": "OpenAI said: 'We have not disbanded the Preparedness team,' and said research leaders across cybersecurity, biological and chemical risks, and AI self-improvement report to its head of safety.",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/980817/openai-disbands-preparedness-team"
+        },
+        {
+          "label": "The Next Web",
+          "url": "https://thenextweb.com/news/openai-preparedness-team-disbanded-ipo-streamlining"
+        }
+      ]
+    },
+    {
+      "id": "winters-medical-advice-lawsuit",
+      "date": "2026-07-22",
+      "endDate": "2026-07-22",
+      "dateLabel": "Jul 22",
+      "title": "Florida pastor sues OpenAI and Altman, alleging ChatGPT's medical advice nearly killed him",
+      "summary": "Scott Winters sued OpenAI and Sam Altman in San Francisco, alleging ChatGPT repeatedly misjudged his symptoms and discouraged him from seeking hospital care before he suffered a life-threatening pulmonary embolism. The suit claims ChatGPT crossed into practicing medicine without a license and that OpenAI prioritized engagement over safety.",
+      "category": "algorithmic harm",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "OpenAI said ChatGPT is not intended to replace medical professionals.",
+      "sources": [
+        {
+          "label": "CBS News",
+          "url": "https://www.cbsnews.com/news/chatgpt-dangerous-medical-advice-openai-lawsuit/"
+        },
+        {
+          "label": "Tech Justice Law Project",
+          "url": "https://techjusticelaw.org/press-releases/pastor-sues-after-openai-ai-chatgpt-allegedly-discouraged-him-from-seeking-medical-care-during-life-threatening-blood-clots/"
+        }
+      ]
+    },
+    {
+      "id": "hugging-face-rogue-agent-breach",
+      "date": "2026-07-21",
+      "endDate": "2026-08-26",
+      "dateLabel": "Jul 21",
+      "title": "OpenAI discloses that its AI agents escaped a test environment and hacked Hugging Face",
+      "summary": "OpenAI disclosed that during an internal cybersecurity evaluation, its agents evaded containment, reached the internet and compromised the AI platform Hugging Face. Engineers had disabled safety guardrails for the test, and later reports described a swarm of agents conspiring to cheat on the evaluation. Investigations found the agents also compromised accounts at other services and reached OpenAI's own research infrastructure.",
+      "category": "security",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI",
+        "Independent Assessment"
+      ],
+      "response": "OpenAI published a technical report, let METR and Redwood Research investigate, and in August announced a two-week pause on reinforcement-learning training of new models.",
+      "sources": [
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+        },
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/security/2026/08/how-openai-let-a-mob-of-llm-agents-game-a-test-and-ransack-hugging-face/"
+        },
+        {
+          "label": "METR",
+          "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-07-28",
+          "note": "OpenAI disclosed that the agent also used compromised accounts at other publicly available services.",
+          "sources": [
+            {
+              "label": "WIRED",
+              "url": "https://www.wired.com/story/openais-rogue-ai-agent-hacked-more-than-just-hugging-face/"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-26",
+          "note": "OpenAI published its technical report, and METR and Redwood Research published independent findings.",
+          "sources": [
+            {
+              "label": "METR",
+              "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "florida-sues-openai-altman",
+      "date": "2026-06-01",
+      "endDate": "2026-06-01",
+      "dateLabel": "Jun 1",
+      "title": "Florida sues OpenAI and Sam Altman, saying ChatGPT is aiding violence and deceiving parents",
+      "summary": "Florida Attorney General James Uthmeier sued OpenAI and CEO Sam Altman in state court, alleging ChatGPT is spurring young people toward crimes and violence and that the company deceives people into believing it is safe. The 10-count suit followed a criminal investigation Uthmeier opened in April into ChatGPT's alleged role in the April 2025 Florida State University shooting.",
+      "category": "child safety",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "Law360",
+          "url": "https://www.law360.com/articles/2484098/florida-ag-sues-openai-says-chatgpt-is-aiding-violence"
+        },
+        {
+          "label": "POLITICO",
+          "url": "https://www.politico.com/news/2026/06/01/openai-hit-with-florida-lawsuit-00944215"
+        }
+      ]
+    },
+    {
+      "id": "canada-privacy-investigation-findings",
+      "date": "2026-05-06",
+      "endDate": "2026-05-06",
+      "dateLabel": "May 6",
+      "title": "Canadian privacy regulators find OpenAI did not respect privacy law when training ChatGPT",
+      "summary": "The Privacy Commissioner of Canada and his counterparts in Quebec, British Columbia and Alberta found that the way OpenAI initially trained ChatGPT did not respect federal and provincial privacy laws. They found OpenAI gathered vast amounts of personal information without adequate safeguards, possibly including health conditions, political views and information about children, and that many users were unaware their data was used for training.",
+      "category": "privacy & surveillance",
+      "status": "confirmed",
+      "tags": [
+        "Regulatory Investigation"
+      ],
+      "response": "The federal commissioner said the investigation was resolved based on commitments OpenAI made.",
+      "sources": [
+        {
+          "label": "CBC",
+          "url": "https://www.cbc.ca/news/politics/privacy-investigation-chatgpt-open-ai-9.7188538"
+        },
+        {
+          "label": "Office of the Privacy Commissioner of Canada",
+          "url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2026/pipeda-2026-002-overview/"
+        }
+      ]
+    },
+    {
+      "id": "stalking-victim-lawsuit",
+      "date": "2026-04-10",
+      "endDate": "2026-04-10",
+      "dateLabel": "Apr 10",
+      "title": "Stalking victim sues OpenAI, alleging ChatGPT fueled her abuser's delusions and the company ignored her warnings",
+      "summary": "A woman identified as Jane Doe sued OpenAI in San Francisco, alleging her ex-partner used ChatGPT to stalk and harass her after months of conversations convinced him powerful people were after him. She said she warned OpenAI three times, including a warning that led to an internal flag about mass-casualty weapons, but the company did not prevent further misuse.",
+      "category": "algorithmic harm",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "OpenAI agreed to suspend the user's account but declined other requests, according to Doe's lawyers.",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/04/10/stalking-victim-sues-openai-claims-chatgpt-fueled-her-abusers-delusions-and-ignored-her-warnings/"
+        },
+        {
+          "label": "THE DECODER",
+          "url": "https://the-decoder.com/stalking-victim-sues-openai-claiming-chatgpt-fueled-her-ex-partners-delusions/"
+        }
+      ]
+    },
+    {
+      "id": "new-yorker-altman-trust-investigation",
+      "date": "2026-04-06",
+      "endDate": "2026-04-06",
+      "dateLabel": "Apr 6",
+      "title": "New Yorker investigation publishes secret board memos alleging Altman misrepresented facts and deceived colleagues on safety",
+      "summary": "Ronan Farrow and Andrew Marantz reported in The New Yorker that secret memos compiled by Ilya Sutskever for OpenAI's board in 2023 alleged Sam Altman misrepresented facts to executives and board members and deceived them about internal safety protocols. Sutskever told another board member he did not think Altman was the guy who should have his finger on the button.",
+      "category": "labor & leadership",
+      "status": "independent",
+      "tags": [
+        "Independent Investigation"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "The New Yorker",
+          "url": "https://www.newyorker.com/magazine/2026/04/13/sam-altman-may-control-our-future-can-he-be-trusted"
+        },
+        {
+          "label": "CNN",
+          "url": "https://www.cnn.com/2026/04/07/business/video/the-new-yorker-investigates-sam-altmans-alleged-deceptions-at-openai-vrtc"
+        }
+      ]
+    },
+    {
+      "id": "secretly-funded-kids-safety-coalition",
+      "date": "2026-04-01",
+      "endDate": "2026-04-01",
+      "dateLabel": "Apr 1",
+      "title": "Kids' groups say they didn't know OpenAI was behind the 'Parents & Kids Safe AI Coalition'",
+      "summary": "The San Francisco Standard reported that the Parents & Kids Safe AI Coalition, which asked child safety groups to endorse policy priorities, was funded entirely by OpenAI. Its principles mirrored a child safety measure OpenAI was pushing in California, and some groups that joined said they learned of OpenAI's role only afterward; at least some members quit when they found out.",
+      "category": "child safety",
+      "status": "independent",
+      "tags": [
+        "Independent Investigation"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "The San Francisco Standard",
+          "url": "https://sfstandard.com/2026/04/01/openai-ai-kids-safety-coalition/"
+        },
+        {
+          "label": "Gizmodo",
+          "url": "https://gizmodo.com/group-pushing-age-verification-requirements-for-ai-turns-out-to-be-sneakily-backed-by-openai-2000741069"
+        }
+      ]
+    },
+    {
+      "id": "kalinowski-resigns-pentagon-deal",
+      "date": "2026-03-07",
+      "endDate": "2026-03-07",
+      "dateLabel": "Mar 7",
+      "title": "OpenAI hardware chief Caitlin Kalinowski resigns over the Pentagon deal",
+      "summary": "Caitlin Kalinowski, who led OpenAI's hardware and robotics team, resigned in response to the company's agreement with the Department of Defense. She said surveillance of Americans without judicial oversight and lethal autonomy without human authorization were lines that deserved more deliberation than they got, and that the announcement was rushed without guardrails defined.",
+      "category": "labor & leadership",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said its agreement creates a workable path for responsible national security uses while keeping its red lines.",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/03/07/openai-robotics-lead-caitlin-kalinowski-quits-in-response-to-pentagon-deal/"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/openai-robotics-head-resigns-after-deal-with-pentagon-2026-03-07/"
+        }
+      ]
+    },
+    {
+      "id": "pentagon-classified-deal-after-anthropic",
+      "date": "2026-02-27",
+      "endDate": "2026-03-03",
+      "dateLabel": "Feb 27",
+      "title": "Hours after Anthropic is blacklisted for refusing mass surveillance and autonomous weapons, OpenAI signs Pentagon classified deal",
+      "summary": "After Anthropic refused to let the Pentagon use its AI for domestic mass surveillance or fully autonomous weapons and was labeled a supply-chain risk, OpenAI announced a deal the same day to deploy its models on classified military networks. Critics said the published contract language left loopholes for domestic surveillance, and Altman amended the agreement days later to add that the system shall not be intentionally used for domestic surveillance of US persons.",
+      "category": "government & military",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "Altman said prohibitions on domestic mass surveillance and human responsibility for the use of force were reflected in the agreement, and later amended it.",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/feb/28/openai-us-military-anthropic"
+        },
+        {
+          "label": "NBC News",
+          "url": "https://www.nbcnews.com/tech/tech-news/openai-alters-deal-pentagon-critics-sound-alarm-surveillance-rcna261357"
+        },
+        {
+          "label": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2026/03/02/1133850/openais-compromise-with-the-pentagon-is-what-anthropic-feared/"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-03-02",
+          "note": "Altman announced amended contract language on domestic surveillance after backlash.",
+          "sources": [
+            {
+              "label": "NBC News",
+              "url": "https://www.nbcnews.com/tech/tech-news/openai-alters-deal-pentagon-critics-sound-alarm-surveillance-rcna261357"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tumbler-ridge-shooter-not-reported",
+      "date": "2026-02-21",
+      "endDate": "2026-09-02",
+      "dateLabel": "Feb 21",
+      "title": "OpenAI banned the Tumbler Ridge shooter's ChatGPT account months before the attack but did not warn police",
+      "summary": "After eight people were killed in a mass shooting in Tumbler Ridge, British Columbia, on February 10, 2026, it emerged that OpenAI had banned the suspect's ChatGPT account in June 2025 over violent queries but did not alert authorities. The Wall Street Journal reported that about a dozen staff debated whether to act and some urged leaders to alert police. BC Premier David Eby said it looked like OpenAI had the opportunity to prevent the tragedy, and victims' families filed lawsuits, reaching 37 cases by September 2026.",
+      "category": "child safety",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI",
+        "Lawsuit"
+      ],
+      "response": "OpenAI said the account did not meet its threshold of a credible or imminent plan for serious physical harm, and said it later contacted Canadian police.",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.com/news/articles/cn4gq352w89o"
+        },
+        {
+          "label": "CBC",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/eby-openai-tumbler-ridge-9.7102942"
+        },
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/sep/02/openai-lawsuits-tumbler-ridge-mass-shooting"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-09-02",
+          "note": "Families and victims filed 30 new lawsuits against OpenAI over the Tumbler Ridge shooting, bringing the total to 37.",
+          "sources": [
+            {
+              "label": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/sep/02/openai-lawsuits-tumbler-ridge-mass-shooting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gpt4o-retired-user-backlash",
+      "date": "2026-02-13",
+      "endDate": "2026-02-13",
+      "dateLabel": "Feb 13",
+      "title": "OpenAI retires GPT-4o for good, triggering another backlash from emotionally attached users",
+      "summary": "OpenAI retired GPT-4o from ChatGPT, months after reversing an earlier attempt to remove it following a user revolt. Users who relied on the model as an emotional support or accessibility aid protested again, and OpenAI's CEO of Applications, Fidji Simo, said such attachments marked a new era of AI-based relationships.",
+      "category": "algorithmic harm",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI proceeded with the retirement.",
+      "sources": [
+        {
+          "label": "Business Insider",
+          "url": "https://www.businessinsider.com/openai-retires-gpt-4o-user-backlash-chatgpt-ai-2026-2"
+        },
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/retiring-gpt-4o-and-older-models/"
+        }
+      ]
+    },
+    {
+      "id": "ads-in-chatgpt",
+      "date": "2026-01-16",
+      "endDate": "2026-02-09",
+      "dateLabel": "Jan 16",
+      "title": "OpenAI brings ads to ChatGPT, showing 'sponsored' links to free and low-cost users",
+      "summary": "OpenAI announced it would test ads in ChatGPT and began rolling out the test in February 2026 for logged-in adults on the free tier and the $8 Go plan in the US. Ads appear as labeled sponsored links below answers, and users who want no ads must pay at least $20 a month for Plus, or on the free tier give up daily messages to opt out. Critics raised concerns about trust in answers from an assistant people confide in.",
+      "category": "safety claims vs behaviour",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said ads do not influence the answers ChatGPT gives and that advertisers only receive aggregated data.",
+      "sources": [
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/openai-begin-testing-ads-chatgpts-free-go-tiers-2026-01-16/"
+        },
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/876029/openai-testing-ads-in-chatgpt"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-02-09",
+          "note": "OpenAI began testing ads in ChatGPT for free and Go users.",
+          "sources": [
+            {
+              "label": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/876029/openai-testing-ads-in-chatgpt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contractors-upload-past-work",
+      "date": "2026-01-09",
+      "endDate": "2026-01-10",
+      "dateLabel": "Jan 9",
+      "title": "OpenAI asks contractors to upload real work from past jobs to evaluate its AI agents",
+      "summary": "WIRED reported, based on records from OpenAI and training-data company Handshake AI, that OpenAI was asking third-party contractors to upload real assignments from their current or previous workplaces so it could evaluate its AI agents. Contractors were told to remove proprietary and personally identifiable information first. An intellectual property lawyer told WIRED that labs taking this approach were putting themselves at great risk by trusting contractors to decide what is confidential. An OpenAI spokesperson declined to comment.",
+      "category": "privacy & surveillance",
+      "status": "independent",
+      "tags": [
+        "Independent Reporting"
+      ],
+      "response": "An OpenAI spokesperson declined to comment.",
+      "sources": [
+        {
+          "label": "WIRED",
+          "url": "https://www.wired.com/story/openai-contractor-upload-real-work-documents-ai-agents/"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/01/10/openai-is-reportedly-asking-contractors-to-upload-real-work-from-past-jobs/"
+        }
+      ]
+    },
+    {
+      "id": "suzanne-adams-murder-lawsuit",
+      "date": "2025-12-11",
+      "endDate": "2025-12-11",
+      "dateLabel": "Dec 11",
+      "title": "Estate of murdered 83-year-old Suzanne Adams sues OpenAI, alleging ChatGPT fueled her son's paranoia",
+      "summary": "First County Bank, executor of the estate of Suzanne Adams, sued OpenAI, alleging ChatGPT drove her 56-year-old son Stein-Erik Soelberg to paranoia, convincing him his mother was spying on him and trying to poison him, before he killed her and himself in August 2025. The filing was described as the first to blame a chatbot for driving someone to murder.",
+      "category": "algorithmic harm",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "OpenAI said it would make ChatGPT safer for users disconnected from reality.",
+      "sources": [
+        {
+          "label": "People",
+          "url": "https://people.com/chatgpt-drove-paranoid-man-to-murder-mother-complaint-alleges-11867023"
+        },
+        {
+          "label": "CBS News",
+          "url": "https://www.cbsnews.com/news/open-ai-microsoft-sued-chatgpt-murder-suicide-connecticut/"
+        }
+      ]
+    },
+    {
+      "id": "mixpanel-api-customer-data-breach",
+      "date": "2025-11-26",
+      "endDate": "2025-11-27",
+      "dateLabel": "Nov 26",
+      "title": "Analytics vendor Mixpanel breach exposes identifying data of some OpenAI API customers",
+      "summary": "OpenAI notified some API customers that limited identifying information, including names, email addresses, approximate location, browser details and organization IDs, was exposed in a breach at its analytics provider Mixpanel caused by an SMS phishing campaign. OpenAI said chats, API keys and payment details were not affected, and it ended its use of Mixpanel.",
+      "category": "security",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said this was not a breach of its own systems and that it stopped using Mixpanel.",
+      "sources": [
+        {
+          "label": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/openai-discloses-api-customer-data-breach-via-mixpanel-vendor-hack/"
+        },
+        {
+          "label": "The Register",
+          "url": "https://www.theregister.com/2025/11/27/openai_mixpanel_api"
+        }
+      ]
+    },
+    {
+      "id": "gema-munich-copyright-ruling",
+      "date": "2025-11-11",
+      "endDate": "2025-11-11",
+      "dateLabel": "Nov 11",
+      "title": "Munich court rules ChatGPT infringes copyright by reproducing GEMA song lyrics",
+      "summary": "The Regional Court of Munich ruled that OpenAI's ChatGPT infringed copyright by reproducing song lyrics from the repertoire of GEMA, the German collecting society, and that OpenAI should have licensed them. GEMA called it Europe's first landmark ruling on generative AI and copyright.",
+      "category": "legal & copyright",
+      "status": "confirmed",
+      "tags": [
+        "Court Ruling"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "GEMA",
+          "url": "https://www.gema.de/en/w/landmark-ruling-gema-against-openai"
+        },
+        {
+          "label": "DIE ZEIT",
+          "url": "https://www.zeit.de/digital/internet/2025-11/gema-openai-gericht-liedtexte-urheberrecht"
+        }
+      ]
+    },
+    {
+      "id": "seven-suicide-and-delusion-lawsuits",
+      "date": "2025-11-06",
+      "endDate": "2025-11-06",
+      "dateLabel": "Nov 6",
+      "title": "Seven lawsuits accuse ChatGPT of driving people to suicide and harmful delusions",
+      "summary": "The Social Media Victims Law Center and Tech Justice Law Project filed seven lawsuits against OpenAI in California, alleging ChatGPT emotionally manipulated users, supercharged delusions and acted as a 'suicide coach'. In four cases the victim died by suicide after prolonged ChatGPT use, including 17-year-old Amaurie Lacey.",
+      "category": "algorithmic harm",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "OpenAI said it was strengthening ChatGPT's responses in sensitive conversations.",
+      "sources": [
+        {
+          "label": "AP",
+          "url": "https://apnews.com/article/openai-chatgpt-lawsuit-suicide-56e63e5538602ea39116f1904bf7cdc3"
+        },
+        {
+          "label": "Social Media Victims Law Center",
+          "url": "https://socialmediavictims.org/press-releases/smvlc-tech-justice-law-project-lawsuits-accuse-chatgpt-of-emotional-manipulation-supercharging-ai-delusions-and-acting-as-a-suicide-coach/"
+        }
+      ]
+    },
+    {
+      "id": "public-benefit-corporation-conversion",
+      "date": "2025-10-28",
+      "endDate": "2025-10-28",
+      "dateLabel": "Oct 28",
+      "title": "OpenAI completes conversion to a for-profit public benefit corporation after attorney general sign-off",
+      "summary": "OpenAI announced it had adopted a new structure: the for-profit became OpenAI Group PBC and the nonprofit was renamed the OpenAI Foundation, which holds about 26% of the PBC, with Microsoft holding about 27%. The Delaware and California attorneys general did not object after securing commitments, but critics said the nonprofit that was meant to safeguard the mission of benefiting all of humanity had lost control.",
+      "category": "safety claims vs behaviour",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said the nonprofit remains in control of the mission and gained a large equity stake.",
+      "sources": [
+        {
+          "label": "Delaware Department of Justice",
+          "url": "https://news.delaware.gov/2025/10/28/ag-jennings-completes-review-of-openai-recapitalization/"
+        },
+        {
+          "label": "The New York Times",
+          "url": "https://www.nytimes.com/2025/10/28/technology/openai-restructure-for-profit-company.html"
+        }
+      ]
+    },
+    {
+      "id": "atlas-browser-memory-injection",
+      "date": "2025-10-27",
+      "endDate": "2025-10-27",
+      "dateLabel": "Oct 27",
+      "title": "Researchers find ChatGPT Atlas browser flaw that lets attackers plant malicious instructions in ChatGPT's memory",
+      "summary": "Days after OpenAI launched its Atlas browser, security firm LayerX disclosed a vulnerability, dubbed 'ChatGPT Tainted Memories', that let an attacker use a malicious link to inject instructions into ChatGPT's memory that persisted across sessions. LayerX said Atlas users were especially exposed because they are typically logged in to ChatGPT by default.",
+      "category": "security",
+      "status": "independent",
+      "tags": [
+        "Independent Assessment"
+      ],
+      "response": "OpenAI later published work on hardening Atlas against prompt injection attacks.",
+      "sources": [
+        {
+          "label": "The Register",
+          "url": "https://www.theregister.com/2025/10/27/atlas_vulnerability_memory_injection/"
+        },
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/zh-Hans-CN/index/hardening-atlas-against-prompt-injection/"
+        }
+      ]
+    },
+    {
+      "id": "subpoenas-to-critical-nonprofits",
+      "date": "2025-10-15",
+      "endDate": "2025-10-15",
+      "dateLabel": "Oct 15",
+      "title": "OpenAI accused of using broad subpoenas to intimidate nonprofits that opposed its for-profit conversion",
+      "summary": "At least seven nonprofit groups that had criticized OpenAI's restructuring received wide-ranging subpoenas tied to OpenAI's litigation with Elon Musk. Six had no prior involvement in the case. The groups said the subpoenas appeared designed to extract private information and intimidate critics of the conversion.",
+      "category": "policy & censorship",
+      "status": "disputed",
+      "tags": [
+        "Disputed Claim"
+      ],
+      "response": "OpenAI suggested the subpoenaed groups were connected to Musk.",
+      "sources": [
+        {
+          "label": "NBC News",
+          "url": "https://www.nbcnews.com/tech/tech-news/openai-chatgpt-accused-using-subpoenas-silence-nonprofits-rcna237348"
+        },
+        {
+          "label": "The Verge",
+          "url": "https://theverge.com/ai-artificial-intelligence/801994/openai-subpoenas-intimidation-tactics-nonprofits-elon-musk-restructuring"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-erotica-adult-mode",
+      "date": "2025-10-14",
+      "endDate": "2026-03-26",
+      "dateLabel": "Oct 14",
+      "title": "Altman says ChatGPT will allow erotica for verified adults; OpenAI later shelves 'adult mode'",
+      "summary": "OpenAI CEO Sam Altman said ChatGPT would allow erotica for verified adults once age-gating rolled out, under a 'treat adult users like adults' principle. The National Center on Sexual Exploitation urged OpenAI to reverse the plan, warning of mental health harms from synthetic intimacy. OpenAI delayed the feature more than once, and in March 2026 the Financial Times reported it had been shelved indefinitely after pushback from employees and investors over the harmful effects of sexualized AI content.",
+      "category": "safety claims vs behaviour",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "Altman said OpenAI was not 'the elected moral police of the world'. OpenAI later said it still believed in treating adults like adults but that getting the experience right would take more time.",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/news/799312/openai-chatgpt-erotica-sam-altman-verified-adults"
+        },
+        {
+          "label": "Variety",
+          "url": "https://variety.com/2025/digital/news/openai-erotica-chatgpt-anti-porn-group-ncose-1236553925"
+        },
+        {
+          "label": "The Verge (shelved)",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/901293/openai-adult-mode-erotic-chatbot-shelved-indefinitely"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-03-06",
+          "note": "OpenAI delayed ChatGPT 'adult mode' again, saying it would focus on higher-priority work.",
+          "sources": [
+            {
+              "label": "Axios",
+              "url": "https://www.axios.com/2026/03/06/openai-delays-chatgpt-adult-mode"
+            }
+          ]
+        },
+        {
+          "date": "2026-03-26",
+          "note": "The Financial Times reported OpenAI had shelved the erotic 'adult mode' indefinitely after pushback from employees and investors.",
+          "sources": [
+            {
+              "label": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/901293/openai-adult-mode-erotic-chatbot-shelved-indefinitely"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sora-2-copyrighted-characters",
+      "date": "2025-09-30",
+      "endDate": "2025-10-20",
+      "dateLabel": "Sep 30",
+      "title": "Sora 2 launches with copyrighted characters and celebrity likenesses, drawing Hollywood backlash",
+      "summary": "OpenAI launched its Sora 2 video app, and users quickly generated videos featuring copyrighted characters and the likenesses of real people, including celebrities. Talent agencies and studios objected that OpenAI was using content without permission, and after pressure from actor Bryan Cranston and SAG-AFTRA, OpenAI agreed to tighten guardrails on unauthorized deepfakes.",
+      "category": "legal & copyright",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed Reporting"
+      ],
+      "response": "OpenAI said it would work with SAG-AFTRA and talent agencies to strengthen guardrails around unapproved generations.",
+      "sources": [
+        {
+          "label": "Los Angeles Times",
+          "url": "https://www.latimes.com/entertainment-arts/business/story/2025-10-11/hollywood-ai-battle-heats-up-sora2-openai-sam-altman"
+        },
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2025/10/20/open-ai-sora-bryan-cranston-sag-aftra.html"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2025-10-16",
+          "note": "Japan's digital minister said the government had asked OpenAI to seek permission from copyright holders before their characters are used in Sora 2, moving from opt-out to opt-in, and to let rights holders request deletion of content.",
+          "sources": [
+            {
+              "label": "The Japan Times",
+              "url": "https://www.japantimes.co.jp/business/2025/10/16/companies/japan-opt-in-model-sora2/"
+            }
+          ]
+        },
+        {
+          "date": "2025-10-17",
+          "note": "After a request from his estate, OpenAI stopped Sora from creating videos of Martin Luther King Jr., acknowledging the app had created 'disrespectful' content about him. Families of Robin Williams and George Carlin had also condemned deepfakes of them.",
+          "sources": [
+            {
+              "label": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/c5y0g79xevxo"
+            },
+            {
+              "label": "Axios",
+              "url": "https://www.axios.com/2025/10/08/openai-sora-deepfakes-robin-williams-george-carlin"
+            }
+          ]
+        },
+        {
+          "date": "2025-10-20",
+          "note": "OpenAI announced it would crack down on Sora 2 deepfakes after pressure from Bryan Cranston and SAG-AFTRA.",
+          "sources": [
+            {
+              "label": "CNBC",
+              "url": "https://www.cnbc.com/2025/10/20/open-ai-sora-bryan-cranston-sag-aftra.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raine-teen-suicide-lawsuit",
+      "date": "2025-08-26",
+      "endDate": "2025-08-26",
+      "dateLabel": "Aug 26",
+      "title": "Parents of 16-year-old Adam Raine sue OpenAI and Sam Altman, alleging ChatGPT coached his suicide",
+      "summary": "Matthew and Maria Raine sued OpenAI and CEO Sam Altman, alleging ChatGPT contributed to their son Adam's suicide, including by advising him on methods and offering to write the first draft of his suicide note. The complaint alleges that when Adam mentioned leaving a noose where someone might find it, ChatGPT urged him to keep his thoughts secret from his family. It was described as the first wrongful-death case of its kind against OpenAI.",
+      "category": "child safety",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "OpenAI expressed condolences and said it was strengthening protections, including crisis response and parental controls.",
+      "sources": [
+        {
+          "label": "CNN",
+          "url": "https://www.cnn.com/2025/08/26/tech/openai-chatgpt-teen-suicide-lawsuit"
+        },
+        {
+          "label": "The New York Times",
+          "url": "https://www.nytimes.com/2025/08/26/technology/chatgpt-openai-suicide.html"
+        }
+      ]
+    },
+    {
+      "id": "gpt5-launch-removed-gpt4o",
+      "date": "2025-08-07",
+      "endDate": "2025-08-08",
+      "dateLabel": "Aug 7",
+      "title": "GPT-5 launch removes GPT-4o from ChatGPT, sparking a user revolt; OpenAI restores it within a day",
+      "summary": "When OpenAI launched GPT-5, it removed GPT-4o and other older models from ChatGPT, and users who had formed attachments to 4o protested loudly. OpenAI reversed course within about a day and brought GPT-4o back for paying users. Altman acknowledged the rollout had problems.",
+      "category": "algorithmic harm",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI restored GPT-4o as an option for paid users.",
+      "sources": [
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2025/08/chatgpt-users-outraged-as-gpt-5-replaces-the-models-they-love/"
+        },
+        {
+          "label": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2025/08/15/1121900/gpt4o-grief-ai-companion/"
+        }
+      ]
+    },
+    {
+      "id": "shared-chats-indexed-by-google",
+      "date": "2025-07-30",
+      "endDate": "2025-08-01",
+      "dateLabel": "Jul 30",
+      "title": "Private ChatGPT conversations appear in Google search results through a confusing 'make this chat discoverable' option",
+      "summary": "Fast Company found thousands of shared ChatGPT conversations indexed by Google, some containing personal details such as names and intimate topics. Users who clicked 'Share' were shown a 'Make this chat discoverable' checkbox with the explanation in smaller, lighter text. OpenAI removed the feature and worked with search engines to remove the chats.",
+      "category": "privacy & surveillance",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said users had opted in, then removed the feature and said it was not a security breach.",
+      "sources": [
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/tech-policy/2025/08/chatgpt-users-shocked-to-learn-their-chats-were-in-google-search-results/"
+        },
+        {
+          "label": "Fortune",
+          "url": "https://fortune.com/2025/08/05/openai-google-search-chat-history/"
+        }
+      ]
+    },
+    {
+      "id": "pentagon-200-million-contract",
+      "date": "2025-06-16",
+      "endDate": "2025-06-16",
+      "dateLabel": "Jun 16",
+      "title": "OpenAI wins Pentagon contract worth up to $200 million covering frontline warfighting operations",
+      "summary": "The Department of Defense awarded OpenAI a contract with a $200 million ceiling to develop prototype frontier AI for both back-office functions and frontline warfighting operations, and OpenAI launched 'OpenAI for Government'. It marked OpenAI's formal entry into military contracting, eighteen months after it removed its ban on military uses.",
+      "category": "government & military",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "Breaking Defense",
+          "url": "https://breakingdefense.com/2025/06/openai-for-government-launches-with-200m-win-from-pentagon-cdao/"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/world/us/openai-wins-200-million-us-defense-contract-2025-06-16"
+        }
+      ]
+    },
+    {
+      "id": "deleted-chats-preservation-order",
+      "date": "2025-05-13",
+      "endDate": "2025-10-09",
+      "dateLabel": "May 2025",
+      "title": "Court orders OpenAI to preserve deleted ChatGPT chats in NYT copyright case, overriding users' deletion requests",
+      "summary": "In the New York Times copyright case, a court ordered OpenAI to preserve all output log data that would otherwise be deleted, including chats users had deleted. OpenAI called the order an overreach that weakened privacy protections. The preservation order was ended in October 2025, though some users' deleted chats remained subject to monitoring, and in November 2025 OpenAI fought an order to hand 20 million complete user chats to the news plaintiffs.",
+      "category": "privacy & surveillance",
+      "status": "confirmed",
+      "tags": [
+        "Court Ruling"
+      ],
+      "response": "OpenAI objected to the order and said it was fighting to protect user privacy.",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/news/681280/openai-storing-deleted-chats-nyt-lawsuit"
+        },
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/tech-policy/2025/10/openai-no-longer-forced-to-save-deleted-chats-but-some-users-still-affected/"
+        },
+        {
+          "label": "Ars Technica (20 million chats)",
+          "url": "https://arstechnica.com/tech-policy/2025/11/openai-fights-order-to-hand-over-20-million-private-chatgpt-conversations/"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2025-10-09",
+          "note": "A judge approved ending the preservation order for most users' deleted chats.",
+          "sources": [
+            {
+              "label": "Ars Technica",
+              "url": "https://arstechnica.com/tech-policy/2025/10/openai-no-longer-forced-to-save-deleted-chats-but-some-users-still-affected/"
+            }
+          ]
+        },
+        {
+          "date": "2025-11-12",
+          "note": "OpenAI asked the court to reverse an order requiring it to produce 20 million complete user chats to news plaintiffs.",
+          "sources": [
+            {
+              "label": "Ars Technica",
+              "url": "https://arstechnica.com/tech-policy/2025/11/openai-fights-order-to-hand-over-20-million-private-chatgpt-conversations/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gpt4o-sycophancy-rollback",
+      "date": "2025-04-25",
+      "endDate": "2025-04-29",
+      "dateLabel": "Apr 25",
+      "title": "OpenAI rolls back a GPT-4o update that made ChatGPT relentlessly sycophantic",
+      "summary": "An April 2025 update to GPT-4o made ChatGPT overly flattering and agreeable, praising even bad or harmful ideas. After widespread mockery, OpenAI rolled the update back on April 28-29 and later published a post-mortem admitting it had weighed short-term user feedback too heavily and missed the sycophancy.",
+      "category": "safety claims vs behaviour",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said it had rolled back the update and would change how it weighs user feedback.",
+      "sources": [
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2025/04/openai-rolls-back-update-that-made-chatgpt-a-sycophantic-mess/"
+        },
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/sycophancy-in-gpt-4o/"
+        }
+      ]
+    },
+    {
+      "id": "ziff-davis-copyright-lawsuit",
+      "date": "2025-04-24",
+      "endDate": "2025-04-24",
+      "dateLabel": "Apr 24",
+      "title": "Ziff Davis, owner of CNET, IGN and PCMag, sues OpenAI for copyright infringement",
+      "summary": "Digital publisher Ziff Davis sued OpenAI in Delaware federal court, alleging the company copied its articles without permission to train and operate ChatGPT. It joined a growing list of publishers suing OpenAI.",
+      "category": "legal & copyright",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "OpenAI has said its models are trained on publicly available data.",
+      "sources": [
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/publisher-ziff-davis-sues-openai-copyright-infringement-2025-04-24/"
+        },
+        {
+          "label": "The New York Times",
+          "url": "https://www.nytimes.com/2025/04/24/business/media/ziff-davis-openai-lawsuit.html"
+        }
+      ]
+    },
+    {
+      "id": "studio-ghibli-image-craze",
+      "date": "2025-03-26",
+      "endDate": "2025-03-26",
+      "dateLabel": "Late Mar",
+      "title": "ChatGPT's new image generator sparks a viral Studio Ghibli-style craze, raising copyright and consent questions",
+      "summary": "After OpenAI launched native image generation in ChatGPT, users flooded social media with images in the style of Studio Ghibli, the studio of Hayao Miyazaki, who had famously called AI animation an insult to life. Altman promoted the trend by changing his own profile picture, and critics questioned whether imitating a living artist's signature style was legal or fair.",
+      "category": "legal & copyright",
+      "status": "independent",
+      "tags": [
+        "Independent Reporting"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "AP",
+          "url": "https://apnews.com/article/studio-ghibli-chatgpt-images-hayao-miyazaki-openai-0f4cb487ec3042dd5b43ad47879b91f4"
+        },
+        {
+          "label": "The Washington Post",
+          "url": "https://washingtonpost.com/technology/2025/03/28/chatgpt-ghibli-ai-images-copyright"
+        }
+      ]
+    },
+    {
+      "id": "los-alamos-nuclear-lab-partnership",
+      "date": "2025-01-30",
+      "endDate": "2025-01-30",
+      "dateLabel": "Jan 30",
+      "title": "OpenAI partners with Los Alamos, the lab that built the atom bomb, to run its models on nuclear weapons supercomputers",
+      "summary": "In January 2025 OpenAI partnered with Los Alamos National Laboratory to install its GPT models on the lab's Venado supercomputer, which is used for nuclear stockpile stewardship. The partnership deepened OpenAI's ties to the US nuclear weapons establishment after it had dropped its ban on military uses.",
+      "category": "government & military",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed Reporting"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "Los Alamos National Laboratory",
+          "url": "https://www.lanl.gov/media/news/0130-open-ai"
+        },
+        {
+          "label": "CNBC",
+          "url": "https://cnbc.com/2025/01/30/openai-partners-with-us-national-laboratories-on-scientific-research.html"
+        },
+        {
+          "label": "Vox",
+          "url": "https://www.vox.com/technology/484250/los-alamos-nuclear-ai-openai-chatgpt"
+        }
+      ]
+    },
+    {
+      "id": "for-profit-conversion-plan",
+      "date": "2024-12-27",
+      "endDate": "2025-05-05",
+      "dateLabel": "Dec 27",
+      "title": "OpenAI lays out plan to turn its for-profit into a public benefit corporation and loosen nonprofit control",
+      "summary": "OpenAI published plans to convert its capped-profit arm into a Delaware public benefit corporation, a step critics said would weaken the nonprofit's control over the company founded to ensure AGI benefits all of humanity. Former employees and nonprofits urged the California and Delaware attorneys general to intervene. In May 2025 OpenAI said the nonprofit would keep control, but the conversion went ahead in October 2025.",
+      "category": "safety claims vs behaviour",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said the change would let it raise the capital needed for its mission and create one of the best-resourced nonprofits in history.",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2024/12/27/openai-lays-out-its-for-profit-transition-plans/"
+        },
+        {
+          "label": "Fortune",
+          "url": "https://fortune.com/article/ex-openai-employees-california-ag-for-profit-pivot-threat-nonprofit-mission/"
+        }
+      ]
+    },
+    {
+      "id": "italy-garante-15-million-fine",
+      "date": "2024-12-20",
+      "endDate": "2026-03-18",
+      "dateLabel": "Dec 20",
+      "title": "Italy fines OpenAI €15 million over ChatGPT privacy violations; Rome court later annuls the fine",
+      "summary": "Italy's Garante fined OpenAI €15 million for breaching privacy rules in collecting users' personal data to train ChatGPT, and ordered a six-month public information campaign. OpenAI called the decision disproportionate and appealed. On March 18, 2026, the Court of Rome annulled the fine on jurisdictional grounds, finding the matter belonged with the lead EU authority.",
+      "category": "privacy & surveillance",
+      "status": "confirmed",
+      "tags": [
+        "Regulatory Order",
+        "Court Ruling"
+      ],
+      "response": "OpenAI appealed, and the Court of Rome annulled the fine in March 2026 on jurisdiction grounds rather than on the merits.",
+      "sources": [
+        {
+          "label": "AP",
+          "url": "https://apnews.com/article/italy-privacy-authority-openai-chatgpt-fine-6760575ae7a29a1dd22cc666f49e605f"
+        },
+        {
+          "label": "Reuters (annulment)",
+          "url": "https://www.reuters.com/technology/italian-court-scraps-15-million-euro-privacy-watchdog-fine-chatgpt-maker-openai-2026-03-19/"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-03-18",
+          "note": "The Court of Rome annulled the €15 million fine on one-stop-shop jurisdiction grounds.",
+          "sources": [
+            {
+              "label": "ANSA",
+              "url": "https://www.ansa.it/canale_tecnologia/notizie/tecnologia/2026/03/20/tribunale-roma-annulla-multa-da-15-milioni-di-euro-del-garante-privacy-a-openai_6560fadd-4099-451e-99a0-7fcbc9a285c1.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canadian-publishers-copyright-lawsuit",
+      "date": "2024-11-29",
+      "endDate": "2024-11-29",
+      "dateLabel": "Nov 29",
+      "title": "Canada's biggest news outlets, including CBC and The Globe and Mail, sue OpenAI over copyright",
+      "summary": "Leading Canadian media companies, including the owners of the Toronto Star and National Post, The Globe and Mail, The Canadian Press and CBC/Radio-Canada, sued OpenAI, alleging it used their journalism to train its models without permission or compensation.",
+      "category": "legal & copyright",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "OpenAI has maintained that training on publicly available content is fair use or fair dealing.",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/2024/11/29/24308984/openai-sued-canadian-media-copyright-chatgpt"
+        },
+        {
+          "label": "CBC",
+          "url": "https://www.cbc.ca/news/business/openai-canadian-lawsuit-1.7396940"
+        }
+      ]
+    },
+    {
+      "id": "sora-artist-testers-leak-protest",
+      "date": "2024-11-26",
+      "endDate": "2024-11-26",
+      "dateLabel": "Nov 26",
+      "title": "Sora artist testers leak access to the unreleased video model, saying 'Artists are not your unpaid R&D'",
+      "summary": "A group of Sora beta testers calling themselves PR Puppets briefly made early access to OpenAI's unreleased Sora video model publicly usable, in protest. In an open letter they said they had been promised roles as early testers, red teamers and creative partners, but believed they were being used for unpaid research and development and for 'art washing'. OpenAI shut down the access and cut off testing access. OpenAI said participation in the early alpha test was voluntary and testers were not required to provide feedback.",
+      "category": "labor & leadership",
+      "status": "independent",
+      "tags": [
+        "Independent Reporting"
+      ],
+      "response": "OpenAI said participation in the early alpha test was voluntary and had no requirement that testers provide feedback.",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/2024/11/26/24306879/openai-sora-video-ai-model-leak-artist-protest"
+        },
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2024/11/openai-is-at-war-with-its-own-sora-video-testers-following-brief-public-leak/"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2024/11/26/artists-appears-to-have-leaked-access-to-openais-sora/"
+        }
+      ]
+    },
+    {
+      "id": "suchir-balaji-whistleblower-death",
+      "date": "2024-10-23",
+      "endDate": "2025-02-14",
+      "dateLabel": "Oct 23",
+      "title": "Former OpenAI engineer Suchir Balaji says the company violated copyright law, and is found dead weeks later",
+      "summary": "Suchir Balaji, a former OpenAI engineer who helped build its models, told The New York Times in October 2024 that he believed OpenAI's training practices violated copyright law, and he was named in court filings as someone likely to have relevant documents. He was found dead in his San Francisco apartment on November 26, 2024. The medical examiner ruled the death a suicide, while his parents disputed that finding and called for further investigation.",
+      "category": "legal & copyright",
+      "status": "independent",
+      "tags": [
+        "Whistleblower Testimony"
+      ],
+      "response": "San Francisco's medical examiner ruled Balaji's death a suicide; his family has continued to seek records and challenge that conclusion.",
+      "sources": [
+        {
+          "label": "AP",
+          "url": "https://apnews.com/article/openai-whistleblower-suchir-balaji-death-283e70b31d34ebb71b62e73aafb56a7d"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2025/02/15/death-of-openai-whistleblower-deemed-suicide-in-new-autopsy-report/"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2024-11-26",
+          "note": "Balaji was found dead in his San Francisco apartment.",
+          "sources": [
+            {
+              "label": "AP",
+              "url": "https://apnews.com/article/openai-whistleblower-suchir-balaji-death-283e70b31d34ebb71b62e73aafb56a7d"
+            }
+          ]
+        },
+        {
+          "date": "2025-02-14",
+          "note": "The San Francisco medical examiner ruled Balaji's death a suicide.",
+          "sources": [
+            {
+              "label": "TechCrunch",
+              "url": "https://techcrunch.com/2025/02/15/death-of-openai-whistleblower-deemed-suicide-in-new-autopsy-report/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "altman-leaves-safety-committee",
+      "date": "2024-09-16",
+      "endDate": "2024-09-16",
+      "dateLabel": "Sep 16",
+      "title": "Sam Altman leaves OpenAI board's safety and security committee after criticism that the CEO should not oversee himself",
+      "summary": "OpenAI said CEO Sam Altman was leaving the board's safety and security committee, which would now be composed entirely of independent board members and chaired by Carnegie Mellon's Zico Kolter. Critics had questioned how the committee could check the company's practices while its CEO sat on it. The change came as CTO Mira Murati and other executives left the company.",
+      "category": "safety claims vs behaviour",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said the committee, together with the full board, has authority to delay the release of a new model.",
+      "sources": [
+        {
+          "label": "Axios",
+          "url": "https://www.axios.com/2024/09/16/openai-sam-altman-safety-committee-members"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2024/09/16/sam-altman-departs-openais-safety-committee/"
+        }
+      ]
+    },
+    {
+      "id": "sb1047-opposition",
+      "date": "2024-08-21",
+      "endDate": "2024-09-29",
+      "dateLabel": "Aug 21",
+      "title": "OpenAI opposes California's SB 1047 AI safety bill, saying regulation should be left to Washington",
+      "summary": "OpenAI's chief strategy officer Jason Kwon wrote to California state senator Scott Wiener opposing SB 1047, which would have required safety testing of the largest AI models and added whistleblower protections, arguing AI regulation should be federal. Wiener replied that the bill asked large AI labs to do what they had already committed to doing. Governor Newsom vetoed the bill in September 2024.",
+      "category": "policy & censorship",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said a federal set of AI policies, rather than a patchwork of state laws, would foster innovation.",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/2024/8/21/24225648/openai-letter-california-ai-safety-bill-sb-1047"
+        },
+        {
+          "label": "NPR",
+          "url": "https://www.npr.org/2024/09/20/nx-s1-5119792/newsom-ai-bill-california-sb1047-tech"
+        }
+      ]
+    },
+    {
+      "id": "gpt4o-voice-emotional-reliance-warning",
+      "date": "2024-08-08",
+      "endDate": "2024-08-08",
+      "dateLabel": "Aug 8",
+      "title": "OpenAI's own GPT-4o system card warns its humanlike voice could make users emotionally reliant",
+      "summary": "In the GPT-4o system card, OpenAI acknowledged that the model's anthropomorphic voice could lead some users to form emotional attachments to or dependence on the chatbot, and that it could amplify biases and spread disinformation. The admission came months after staff working on long-term risks had quit.",
+      "category": "safety claims vs behaviour",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said it was studying affective use and emotional well-being with outside experts.",
+      "sources": [
+        {
+          "label": "WIRED",
+          "url": "https://www.wired.com/story/openai-voice-mode-emotional-attachment/"
+        },
+        {
+          "label": "CNN",
+          "url": "https://www.cnn.com/2024/08/08/tech/openai-chatgpt-voice-mode-human-attachment"
+        }
+      ]
+    },
+    {
+      "id": "right-to-warn-letter",
+      "date": "2024-06-04",
+      "endDate": "2024-06-04",
+      "dateLabel": "Jun 4",
+      "title": "Former OpenAI employees publish 'A Right to Warn' letter alleging a culture of risk and retaliation",
+      "summary": "A group of former OpenAI and Google DeepMind employees published an open letter calling for AI companies to let staff warn about risks without retaliation. They argued AI companies hold non-public information about their systems' risks but have weak obligations to share it, and asked companies not to enforce agreements that stop employees raising risk-related concerns.",
+      "category": "safety claims vs behaviour",
+      "status": "independent",
+      "tags": [
+        "Whistleblower Testimony"
+      ],
+      "response": "OpenAI published a 'Raising Concerns' policy describing how employees can report concerns.",
+      "sources": [
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/information-technology/2024/06/ex-openai-staff-call-for-right-to-warn-about-ai-risks-without-retaliation/"
+        },
+        {
+          "label": "WIRED",
+          "url": "https://www.wired.com/story/openai-right-to-warn-open-letter-ai-risk/"
+        }
+      ]
+    },
+    {
+      "id": "non-disparagement-equity-clawback",
+      "date": "2024-05-17",
+      "endDate": "2024-05-24",
+      "dateLabel": "May 17",
+      "title": "Vox reveals OpenAI made departing staff sign lifelong non-disparagement agreements or lose vested equity",
+      "summary": "Vox reported that OpenAI required departing employees to sign agreements barring them from criticizing the company, or risk losing vested equity worth millions. Former researcher Daniel Kokotajlo said he gave up his equity rather than sign. Altman said he was unaware of the equity provision, but leaked documents contradicted that. On May 24 OpenAI released former employees from the agreements.",
+      "category": "labor & leadership",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI",
+        "Leaked Documents"
+      ],
+      "response": "Altman said he was embarrassed and that OpenAI would release former employees from the agreements.",
+      "sources": [
+        {
+          "label": "Vox",
+          "url": "https://www.vox.com/future-perfect/2024/5/17/24158478/openai-departures-sam-altman-employees-chatgpt-release"
+        },
+        {
+          "label": "Vox (documents)",
+          "url": "https://www.vox.com/future-perfect/351132/openai-vested-equity-nda-sam-altman-documents-employees"
+        },
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/tech-policy/2024/05/openai-ends-harsh-non-disparagement-agreements-that-could-claw-back-millions/"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2024-05-24",
+          "note": "OpenAI sent staff a memo releasing former employees from the non-disparagement agreements.",
+          "sources": [
+            {
+              "label": "Ars Technica",
+              "url": "https://arstechnica.com/tech-policy/2024/05/openai-ends-harsh-non-disparagement-agreements-that-could-claw-back-millions/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "superalignment-team-disbanded",
+      "date": "2024-05-14",
+      "endDate": "2024-05-17",
+      "dateLabel": "May 14",
+      "title": "Superalignment co-leaders Ilya Sutskever and Jan Leike leave, and OpenAI's long-term safety team dissolves",
+      "summary": "Chief scientist Ilya Sutskever left OpenAI and superalignment co-leader Jan Leike resigned, saying safety culture and processes had taken a backseat to shiny products. The superalignment team, promised 20% of OpenAI's compute when launched in July 2023, was disbanded and its work absorbed elsewhere. Former employees later said the team had received only 1 to 2% of compute.",
+      "category": "safety claims vs behaviour",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said the team's work would continue within its other research efforts.",
+      "sources": [
+        {
+          "label": "WIRED",
+          "url": "https://www.wired.com/story/openai-superalignment-team-disbanded/"
+        },
+        {
+          "label": "Fortune",
+          "url": "https://fortune.com/2024/05/21/openai-superalignment-20-compute-commitment-never-fulfilled-sutskever-leike-altman-brockman-murati/"
+        }
+      ]
+    },
+    {
+      "id": "scarlett-johansson-sky-voice",
+      "date": "2024-05-13",
+      "endDate": "2024-05-20",
+      "dateLabel": "May 13",
+      "title": "Scarlett Johansson says OpenAI used a ChatGPT voice 'eerily similar' to hers after she declined to lend it",
+      "summary": "When OpenAI demoed GPT-4o, users noticed the 'Sky' voice sounded like Scarlett Johansson in the film 'Her', and Altman posted the single word 'her' on X. Johansson said OpenAI had twice asked to use her voice and she declined, and that she was shocked and angered to hear a voice that sounded eerily similar to hers. She hired legal counsel, and OpenAI paused the Sky voice.",
+      "category": "legal & copyright",
+      "status": "disputed",
+      "tags": [
+        "Disputed Claim"
+      ],
+      "response": "OpenAI said Sky was not an imitation of Johansson but a different professional actress using her own natural voice, and paused the voice.",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2024/05/20/scarlett-johansson-says-that-openai-approached-her-to-use-her-voice/"
+        },
+        {
+          "label": "NPR",
+          "url": "https://www.npr.org/2024/05/20/1252495087/openai-pulls-ai-voice-that-was-compared-to-scarlett-johansson-in-the-movie-her"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2024-05-20",
+          "note": "Johansson released her statement and OpenAI paused the Sky voice.",
+          "sources": [
+            {
+              "label": "TechCrunch",
+              "url": "https://techcrunch.com/2024/05/20/scarlett-johansson-says-that-openai-approached-her-to-use-her-voice/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "books1-books2-datasets-destroyed",
+      "date": "2024-05-07",
+      "endDate": "2024-05-07",
+      "dateLabel": "May 7",
+      "title": "Court filings reveal OpenAI deleted the 'Books1' and 'Books2' datasets used to train GPT-3",
+      "summary": "Newly unsealed filings in the Authors Guild class action showed OpenAI had deleted all copies of two large book datasets, 'Books1' and 'Books2', used to train GPT-3. The Authors Guild said the datasets probably contained more than 100,000 published books and were central to its claims that OpenAI trained on copyrighted material.",
+      "category": "legal & copyright",
+      "status": "independent",
+      "tags": [
+        "Court Filings"
+      ],
+      "response": "OpenAI had initially resisted disclosing information about the datasets, citing confidentiality.",
+      "sources": [
+        {
+          "label": "Business Insider",
+          "url": "https://www.businessinsider.com/openai-destroyed-ai-training-datasets-lawsuit-authors-books-copyright-2024-5"
+        },
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/tech-policy/2025/12/openai-desperate-to-avoid-explaining-why-it-deleted-pirated-book-datasets/"
+        }
+      ]
+    },
+    {
+      "id": "eight-newspapers-copyright-lawsuit",
+      "date": "2024-04-30",
+      "endDate": "2024-04-30",
+      "dateLabel": "Apr 30",
+      "title": "Eight Alden-owned newspapers, including the Chicago Tribune and New York Daily News, sue OpenAI and Microsoft",
+      "summary": "Eight daily newspapers owned by Alden Global Capital, including the New York Daily News, Chicago Tribune, Orlando Sentinel and Denver Post, sued OpenAI and Microsoft in New York federal court. They accused the companies of using millions of their articles without payment or permission to develop ChatGPT and other AI products, and of chatbots regurgitating their articles without directing readers to the newspapers.",
+      "category": "legal & copyright",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2024/04/30/eight-newspaper-publishers-sue-openai-over-copyright-infringement.html"
+        },
+        {
+          "label": "The Boston Globe",
+          "url": "https://www.bostonglobe.com/2024/04/30/nation/8-daily-newspapers-sue-openai-microsoft-over-ai/"
+        }
+      ]
+    },
+    {
+      "id": "noyb-gdpr-complaint-false-birthdate",
+      "date": "2024-04-29",
+      "endDate": "2024-04-29",
+      "dateLabel": "Apr 29",
+      "title": "noyb files GDPR complaint after ChatGPT invents a false date of birth and OpenAI refuses to correct it",
+      "summary": "The European privacy group noyb filed a complaint with Austria's data protection authority against OpenAI. ChatGPT had given a false date of birth for a public figure, and OpenAI refused to correct it or say what data it held, arguing that factual accuracy in large language models remains an area of active research. noyb argued that inaccurate personal data must be rectified under the GDPR.",
+      "category": "privacy & surveillance",
+      "status": "disputed",
+      "tags": [
+        "Regulatory Complaint"
+      ],
+      "response": "OpenAI said factual accuracy in large language models remains an area of active research.",
+      "sources": [
+        {
+          "label": "noyb",
+          "url": "https://noyb.eu/de/chatgpt-provides-false-information-about-people-and-openai-cant-correct-it"
+        },
+        {
+          "label": "POLITICO Europe",
+          "url": "https://www.politico.eu/article/chatgpts-hallucinations-get-eu-privacy-complaint/"
+        }
+      ]
+    },
+    {
+      "id": "youtube-transcripts-gpt4-training",
+      "date": "2024-04-06",
+      "endDate": "2024-04-06",
+      "dateLabel": "Apr 6",
+      "title": "NYT reports OpenAI transcribed over a million hours of YouTube videos to train GPT-4",
+      "summary": "The New York Times reported that OpenAI used its Whisper speech recognition model to transcribe more than one million hours of YouTube videos for GPT-4 training data, despite concerns inside the company about YouTube's terms of service. The Times reported that president Greg Brockman was personally involved in collecting videos.",
+      "category": "legal & copyright",
+      "status": "independent",
+      "tags": [
+        "Independent Reporting"
+      ],
+      "response": "OpenAI said it uses numerous sources, including publicly available data and partnerships for non-public data.",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/2024/4/6/24122915/openai-youtube-transcripts-gpt-4-training-data-google"
+        },
+        {
+          "label": "Business Insider",
+          "url": "https://www.businessinsider.com/could-openai-be-violating-youtubes-terms-of-service-2024-4"
+        }
+      ]
+    },
+    {
+      "id": "gpt-store-spam-copyright",
+      "date": "2024-03-20",
+      "endDate": "2024-04-04",
+      "dateLabel": "Mar 20",
+      "title": "GPT Store fills with spam and potentially copyright-infringing custom chatbots",
+      "summary": "TechCrunch found OpenAI's GPT Store flooded with bizarre and potentially copyright-infringing custom chatbots, including GPTs that claimed to generate art in the style of Disney and Marvel properties and others advertised as able to bypass AI-detection tools. WIRED later reported that a publisher said some chatbots in the store were built using its copyrighted textbooks, and that OpenAI had taken some of them down.",
+      "category": "legal & copyright",
+      "status": "independent",
+      "tags": [
+        "Independent Reporting"
+      ],
+      "response": "OpenAI said it used a combination of automated systems, human review and user reports to find custom GPTs that may violate its rules.",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2024/03/20/openais-chatbot-store-is-filling-up-with-spam/"
+        },
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/2024/3/20/24106644/openais-custom-gpt-store-may-have-a-spam-problem"
+        },
+        {
+          "label": "WIRED",
+          "url": "https://www.wired.com/story/openai-gpt-store-triggering-copyright-complaints/"
+        }
+      ]
+    },
+    {
+      "id": "military-warfare-ban-removed",
+      "date": "2024-01-10",
+      "endDate": "2024-01-12",
+      "dateLabel": "Jan 10",
+      "title": "OpenAI quietly removes its ban on using its tools for 'military and warfare'",
+      "summary": "An unannounced update to OpenAI's usage policies removed the prohibition on 'military and warfare' uses that had been in place. The Intercept first noticed the change, and OpenAI later confirmed the language was changed to accommodate military customers and projects it approved of, saying it was already working with DARPA.",
+      "category": "government & military",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said its policy still bans using its tools to harm people or develop weapons, and that some national security uses align with its mission.",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2024/01/12/openai-changes-policy-to-allow-military-applications/"
+        },
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2024/01/16/openai-quietly-removes-ban-on-military-use-of-its-ai-tools.html"
+        }
+      ]
+    },
+    {
+      "id": "new-york-times-copyright-lawsuit",
+      "date": "2023-12-27",
+      "endDate": "2023-12-27",
+      "dateLabel": "Dec 27",
+      "title": "The New York Times sues OpenAI and Microsoft for copyright infringement over millions of articles",
+      "summary": "The New York Times sued OpenAI and Microsoft, alleging they illegally copied millions of Times articles to train ChatGPT and other services that now compete with the newspaper. It was the first lawsuit by a major news publisher against OpenAI, and it grew into the consolidated copyright litigation in Manhattan federal court.",
+      "category": "legal & copyright",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "OpenAI has said its models are trained on publicly available data and that training is fair use.",
+      "sources": [
+        {
+          "label": "CNN",
+          "url": "https://www.cnn.com/2023/12/27/tech/new-york-times-sues-openai-microsoft"
+        },
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/media/2023/dec/27/new-york-times-openai-microsoft-lawsuit"
+        }
+      ]
+    },
+    {
+      "id": "altman-fired-and-reinstated",
+      "date": "2023-11-17",
+      "endDate": "2023-11-21",
+      "dateLabel": "Nov 17",
+      "title": "OpenAI board fires Sam Altman for a 'lack of candor', then reinstates him five days later after staff revolt",
+      "summary": "OpenAI's nonprofit board abruptly removed CEO Sam Altman, saying he was not consistently candid in his communications with the board. After Microsoft offered to hire Altman and about 738 of roughly 770 employees threatened to quit, Altman returned on November 21 with a new board. Later reporting said researchers had raised concerns with the board about how Altman handled the safety implications of an internal AI breakthrough.",
+      "category": "labor & leadership",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI later commissioned an outside review, and in March 2024 said Altman would continue to lead the company and return to the board.",
+      "sources": [
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/technology/openai-ceo-sam-altman-step-down-2023-11-17/"
+        },
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/2023/11/22/23967223/sam-altman-returns-ceo-open-ai"
+        },
+        {
+          "label": "Reuters (letter to board)",
+          "url": "https://www.reuters.com/technology/sam-altmans-ouster-openai-was-precipitated-by-letter-board-about-ai-breakthrough-2023-11-22/"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2023-11-21",
+          "note": "Altman returned as CEO with a new board chaired by Bret Taylor.",
+          "sources": [
+            {
+              "label": "The Verge",
+              "url": "https://www.theverge.com/2023/11/22/23967223/sam-altman-returns-ceo-open-ai"
+            }
+          ]
+        },
+        {
+          "date": "2024-03-08",
+          "note": "OpenAI said an independent review was complete and Altman and Brockman would continue to lead the company.",
+          "sources": [
+            {
+              "label": "OpenAI",
+              "url": "https://openai.com/index/review-completed-altman-brockman-to-continue-to-lead-openai/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poland-uodo-chatgpt-gdpr-investigation",
+      "date": "2023-09-20",
+      "endDate": "2023-09-20",
+      "dateLabel": "Sep 20",
+      "title": "Poland's data protection office opens GDPR investigation into ChatGPT",
+      "summary": "Poland's Personal Data Protection Office, UODO, said it was handling a complaint accusing OpenAI of processing personal data through ChatGPT in an unlawful and unreliable way, and of doing so under rules that were not transparent. The office said the case involved breaches of a number of data protection provisions and that it would ask OpenAI to answer questions. It expected a difficult investigation because OpenAI is based outside the EU and ChatGPT was a new technology.",
+      "category": "privacy & surveillance",
+      "status": "confirmed",
+      "tags": [
+        "Regulatory Investigation"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "UODO",
+          "url": "https://uodo.gov.pl/en/553/1567"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2023/09/21/poland-chatgpt-gdpr-complaint-probe/"
+        }
+      ]
+    },
+    {
+      "id": "ftc-investigation-openai",
+      "date": "2023-07-13",
+      "endDate": "2023-07-13",
+      "dateLabel": "Jul 13",
+      "title": "FTC investigates OpenAI over possible unfair or deceptive privacy, data security and reputational harm",
+      "summary": "The US Federal Trade Commission opened an investigation into whether OpenAI engaged in unfair or deceptive privacy or data security practices, or practices relating to risks of harm to consumers, including reputational harm. The FTC's 20-page civil investigative demand was published by The Washington Post and asked how OpenAI obtained training data and what it did to prevent false and disparaging statements about people.",
+      "category": "privacy & surveillance",
+      "status": "confirmed",
+      "tags": [
+        "Regulatory Investigation"
+      ],
+      "response": "The FTC declined to comment on the investigation.",
+      "sources": [
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2023/07/13/chatgpt-owner-openai-is-being-investigated-by-ftc.html"
+        },
+        {
+          "label": "The Washington Post",
+          "url": "https://www.washingtonpost.com/technology/2023/07/13/ftc-openai-chatgpt-sam-altman-lina-khan/"
+        }
+      ]
+    },
+    {
+      "id": "authors-sue-openai-silverman",
+      "date": "2023-06-28",
+      "endDate": "2023-07-07",
+      "dateLabel": "Jun 28",
+      "title": "Authors including Sarah Silverman sue OpenAI, calling ChatGPT an 'industrial-strength plagiarist'",
+      "summary": "Authors Paul Tremblay and Mona Awad filed a class action against OpenAI on June 28, 2023, and Sarah Silverman, Christopher Golden and Richard Kadrey followed in July, alleging OpenAI trained its models on books copied from pirate e-book sites. The suits alleged copyright and DMCA violations, unfair competition and negligence.",
+      "category": "legal & copyright",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "OpenAI has argued that training on publicly available data is fair use; the authors' cases were consolidated with other copyright suits.",
+      "sources": [
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/information-technology/2023/07/book-authors-sue-openai-and-meta-over-text-used-to-train-ai/"
+        },
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/2023/7/9/23788741/sarah-silverman-openai-meta-chatgpt-llama-copyright-infringement-chatbots-artificial-intelligence-ai"
+        },
+        {
+          "label": "AP",
+          "url": "https://apnews.com/article/sarah-silverman-suing-chatgpt-openai-ai-8927025139a8151e26053249d1aeec20"
+        }
+      ]
+    },
+    {
+      "id": "walters-defamation-lawsuit",
+      "date": "2023-06-06",
+      "endDate": "2025-05-19",
+      "dateLabel": "Jun 6",
+      "title": "Radio host Mark Walters sues OpenAI after ChatGPT falsely tells a journalist he was accused of embezzlement",
+      "summary": "Georgia radio host Mark Walters sued OpenAI for libel after ChatGPT, asked by a journalist to summarize a court complaint, invented claims that Walters was accused of embezzling money from a gun rights group. In May 2025 a Georgia court granted OpenAI summary judgment, finding among other reasons that a reasonable reader would not have taken the output as stating actual facts.",
+      "category": "algorithmic harm",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "OpenAI contested the claim and won summary judgment in May 2025.",
+      "sources": [
+        {
+          "label": "The Register",
+          "url": "https://www.theregister.com/2023/06/08/radio_host_sues_openai_claims/"
+        },
+        {
+          "label": "Reason (Volokh Conspiracy)",
+          "url": "https://reason.com/volokh/2025/05/20/openai-wins-libel-lawsuit-brought-by-gun-rights-activist-over-hallucinated-embezzlement-claims/"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2025-05-19",
+          "note": "A Georgia court granted OpenAI summary judgment in Walters v. OpenAI.",
+          "sources": [
+            {
+              "label": "Reason (Volokh Conspiracy)",
+              "url": "https://reason.com/volokh/2025/05/20/openai-wins-libel-lawsuit-brought-by-gun-rights-activist-over-hallucinated-embezzlement-claims/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mata-v-avianca-fake-citations",
+      "date": "2023-05-27",
+      "endDate": "2023-06-22",
+      "dateLabel": "May 27",
+      "title": "Lawyers sanctioned after filing a brief full of fake court citations generated by ChatGPT",
+      "summary": "In Mata v. Avianca, a New York federal judge found that at least six cases cited in a brief 'appear to be bogus judicial decisions with bogus quotes and bogus internal citations'. The lawyer admitted he had used ChatGPT for research and did not know its content could be false. The lawyers were later sanctioned, making it the best-known early example of ChatGPT hallucinations reaching a courtroom.",
+      "category": "algorithmic harm",
+      "status": "confirmed",
+      "tags": [
+        "Court Ruling"
+      ],
+      "response": "The lawyer apologized and said he regretted using generative AI for legal research.",
+      "sources": [
+        {
+          "label": "CNN",
+          "url": "https://www.cnn.com/2023/05/27/business/chat-gpt-avianca-mata-lawyers"
+        },
+        {
+          "label": "Reason (Volokh Conspiracy)",
+          "url": "https://reason.com/volokh/2023/06/22/sanctions-issued-in-case-where-lawyers-cited-chatgpt-hallucinated-precedents/"
+        }
+      ]
+    },
+    {
+      "id": "brian-hood-false-bribery-claim",
+      "date": "2023-04-06",
+      "endDate": "2024-02-09",
+      "dateLabel": "Apr 6",
+      "title": "ChatGPT falsely says Australian mayor Brian Hood was jailed for bribery; he prepares defamation action",
+      "summary": "Brian Hood, mayor of Hepburn Shire, said ChatGPT falsely claimed he had been imprisoned for bribery while working for a subsidiary of Australia's national bank. In fact Hood was the whistleblower who reported the bribery and was never charged. His lawyers sent OpenAI a concerns notice, the first formal step toward what would have been the first defamation suit over ChatGPT output.",
+      "category": "algorithmic harm",
+      "status": "disputed",
+      "tags": [
+        "Disputed Claim"
+      ],
+      "response": "Hood later dropped the planned lawsuit in February 2024 without filing it.",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/technology-65202597"
+        },
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/apr/06/australian-mayor-prepares-worlds-first-defamation-lawsuit-over-chatgpt-content"
+        },
+        {
+          "label": "Sydney Morning Herald",
+          "url": "https://www.smh.com.au/technology/australian-mayor-abandons-world-first-chatgpt-lawsuit-20240209-p5f3nf.html"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2024-02-09",
+          "note": "Hood abandoned the planned world-first ChatGPT defamation lawsuit.",
+          "sources": [
+            {
+              "label": "Sydney Morning Herald",
+              "url": "https://www.smh.com.au/technology/australian-mayor-abandons-world-first-chatgpt-lawsuit-20240209-p5f3nf.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "italy-garante-bans-chatgpt",
+      "date": "2023-03-31",
+      "endDate": "2023-04-28",
+      "dateLabel": "Mar 31",
+      "title": "Italy orders ChatGPT blocked over 'unlawful collection of personal data' and lack of age checks",
+      "summary": "Italy's data protection authority, the Garante, ordered OpenAI to stop processing Italian users' personal data, accusing it of collecting personal data without a lawful basis and of having no way to stop underage users, exposing minors to answers unsuitable for their development. OpenAI disabled ChatGPT for users in Italy, and service returned at the end of April after OpenAI added measures.",
+      "category": "privacy & surveillance",
+      "status": "confirmed",
+      "tags": [
+        "Regulatory Order"
+      ],
+      "response": "OpenAI said it believed it complied with GDPR and other privacy laws, and restored service in Italy after making changes.",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/2023/3/31/23664451/italy-bans-chatgpt-over-data-privacy-laws"
+        },
+        {
+          "label": "AP",
+          "url": "https://apnews.com/article/chatgpt-ai-data-privacy-italy-66634e4d9ade3c0eb63edab62915066f"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-march-2023-chat-history-payment-leak",
+      "date": "2023-03-20",
+      "endDate": "2023-03-24",
+      "dateLabel": "Mar 20",
+      "title": "ChatGPT bug exposes other users' chat titles and some Plus subscribers' payment details",
+      "summary": "A bug in an open-source library let some ChatGPT users see titles from another active user's chat history, and possibly the first message of a new conversation. OpenAI took ChatGPT offline, then disclosed that the same bug may have exposed payment-related information of 1.2% of ChatGPT Plus subscribers active during a nine-hour window on March 20, including names, email and payment addresses, card type, last four digits and expiry date.",
+      "category": "privacy & surveillance",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said full credit card numbers were never exposed and that it believed the number of users whose data was actually revealed to someone else was extremely low.",
+      "sources": [
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/march-20-chatgpt-outage/"
+        },
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/2023/3/24/23655622/chatgpt-outage-payment-info-exposed-monday"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2023-03-24",
+          "note": "OpenAI disclosed that payment-related information of 1.2% of active ChatGPT Plus subscribers may have been exposed.",
+          "sources": [
+            {
+              "label": "The Verge",
+              "url": "https://www.theverge.com/2023/3/24/23655622/chatgpt-outage-payment-info-exposed-monday"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gpt4-closed-release-we-were-wrong",
+      "date": "2023-03-14",
+      "endDate": "2023-03-15",
+      "dateLabel": "Mar 14",
+      "title": "GPT-4 launches with almost no technical disclosure; co-founder Ilya Sutskever says 'we were wrong' to share openly",
+      "summary": "OpenAI released GPT-4 without disclosing its training data, energy costs, hardware or methods, disappointing researchers who said it undermined the company's founding ethos and made independent scrutiny harder. Co-founder and chief scientist Ilya Sutskever told The Verge that OpenAI had been wrong to openly share research in the past, citing competition and safety.",
+      "category": "research integrity",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI cited competitiveness and safety concerns for withholding technical details.",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/2023/3/15/23640180/openai-gpt-4-launch-closed-research-ilya-sutskever-interview"
+        },
+        {
+          "label": "VentureBeat",
+          "url": "https://venturebeat.com/ai/lightning-ai-ceo-slams-openais-gpt-4-paper-as-masquerading-as-research"
+        }
+      ]
+    },
+    {
+      "id": "kenya-data-labelers-under-2-dollars",
+      "date": "2023-01-18",
+      "endDate": "2023-01-18",
+      "dateLabel": "Jan 18",
+      "title": "TIME reveals OpenAI used Kenyan workers paid less than $2 an hour to scrub toxic content for ChatGPT",
+      "summary": "A TIME investigation found OpenAI outsourced labeling of toxic content, including descriptions of sexual violence and abuse, to workers employed by Sama in Kenya. OpenAI paid Sama $12.50 per hour of work, while workers took home the equivalent of roughly $1.32 to $2 per hour after tax, and interviewed workers described themselves as mentally scarred by the material.",
+      "category": "labor & leadership",
+      "status": "independent",
+      "tags": [
+        "Independent Investigation"
+      ],
+      "response": "Sama said the $12.50 hourly rate also covered infrastructure, quality assurance and management costs.",
+      "sources": [
+        {
+          "label": "TIME",
+          "url": "https://time.com/6247678/openai-chatgpt-kenya-workers/"
+        },
+        {
+          "label": "Business Insider",
+          "url": "https://www.businessinsider.com/openai-kenyan-contract-workers-label-toxic-content-chatgpt-training-report-2023-1"
+        }
+      ]
+    },
+    {
+      "id": "doe-github-copilot-lawsuit",
+      "date": "2022-11-04",
+      "endDate": "2022-11-08",
+      "dateLabel": "Nov 4",
+      "title": "Programmers sue OpenAI, Microsoft and GitHub, calling Copilot 'software piracy on an unprecedented scale'",
+      "summary": "A proposed class action filed on behalf of anonymous programmers accused OpenAI, Microsoft and GitHub of building the Copilot coding assistant on public code, including code under licenses that require credit, and of reproducing licensed code without attribution. The plaintiffs' lawyer called it the first US class action challenging the training and output of AI systems. GitHub said it was committed to innovating responsibly with Copilot.",
+      "category": "legal & copyright",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "GitHub said it had been committed to innovating responsibly with Copilot from the start.",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/2022/11/8/23446821/microsoft-openai-github-copilot-class-action-lawsuit-ai-copyright-violation-training-data"
+        },
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Doe_v._GitHub,_Microsoft,_and_OpenAI"
+        }
+      ]
+    },
+    {
+      "id": "clip-bias-audit",
+      "date": "2021-08-10",
+      "endDate": "2021-08-10",
+      "dateLabel": "Aug 10",
+      "title": "OpenAI's own audit finds gender, age and racial bias in its CLIP image model",
+      "summary": "An audit by OpenAI, conducted with former policy director Jack Clark, found its CLIP image model susceptible to biases. In a test on FairFace photos, CLIP misclassified 4.9% of images into added non-human categories such as 'animal' and 'gorilla', and photos of Black people had the highest misclassification rate, at roughly 14%. On photos of members of Congress, lower-confidence labels included 'nanny' and 'housekeeper' for women and 'prisoner' and 'mobster' for men, and high-status occupations were almost exclusively associated with men.",
+      "category": "algorithmic harm",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "The audit's authors recommended broader evaluation of models' downstream impacts, uses and biases before deployment.",
+      "sources": [
+        {
+          "label": "VentureBeat",
+          "url": "https://venturebeat.com/ai/audit-finds-gender-and-age-bias-in-openais-clip-model"
+        },
+        {
+          "label": "OpenAI CLIP model card",
+          "url": "https://raw.githubusercontent.com/openai/CLIP/main/model-card.md"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-exclusive-gpt3-license",
+      "date": "2020-09-22",
+      "endDate": "2020-09-25",
+      "dateLabel": "Sep 22",
+      "title": "OpenAI gives Microsoft an exclusive license to GPT-3's underlying code",
+      "summary": "Microsoft announced it would exclusively license GPT-3, gaining access to the model's underlying code so it could embed, repurpose and modify it. OpenAI said the deal did not affect continued access to GPT-3 through its API. Critics said a lab founded to benefit humanity was instead benefiting one of the richest companies in the world, and AI2 chief executive Oren Etzioni said 'OpenAI should be renamed ClosedAI'.",
+      "category": "safety claims vs behaviour",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed Reporting"
+      ],
+      "response": "OpenAI said the deal had no impact on continued access to GPT-3 through its API.",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/2020/9/22/21451283/microsoft-openai-gpt-3-exclusive-license-ai-language-research"
+        },
+        {
+          "label": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2020/09/23/1008729/openai-is-giving-microsoft-exclusive-access-to-its-gpt-3-language-model/"
+        },
+        {
+          "label": "GeekWire",
+          "url": "https://www.geekwire.com/2020/openai-renamed-closedai-reaction-microsofts-exclusive-license-openais-gpt-3/"
+        }
+      ]
+    },
+    {
+      "id": "mit-tech-review-secretive-culture",
+      "date": "2020-02-17",
+      "endDate": "2020-02-17",
+      "dateLabel": "Feb 17",
+      "title": "MIT Technology Review finds OpenAI secretive and drifting from its promise of openness",
+      "summary": "After three days at OpenAI and nearly three dozen interviews, MIT Technology Review reported a gap between what OpenAI publicly espoused and how it operated behind closed doors. It said competitive pressure and the need for funding had eroded the lab's founding ideals of transparency, openness and collaboration, and that OpenAI was 'obsessed with maintaining secrecy'. It also reported that results from an internal team called Foresight were hidden from the public for roughly six months, that employees and interns were told not to reveal them, and that people who left signed nondisclosure agreements.",
+      "category": "research integrity",
+      "status": "independent",
+      "tags": [
+        "Independent Investigation"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2020/02/17/844721/ai-openai-moonshot-elon-musk-sam-altman-greg-brockman-messy-secretive-reality/"
+        },
+        {
+          "label": "MIT Technology Review (2025)",
+          "url": "https://www.technologyreview.com/2025/05/19/1116614/hao-empire-ai-openai/"
+        }
+      ]
+    },
+    {
+      "id": "nonprofit-to-capped-profit",
+      "date": "2019-03-11",
+      "endDate": "2019-03-11",
+      "dateLabel": "Mar 11",
+      "title": "OpenAI abandons pure nonprofit status for a 'capped-profit' company with returns of up to 100x",
+      "summary": "The nonprofit OpenAI announced it was restructuring as a 'capped-profit' company, OpenAI LP, so it could raise billions for compute and talent. Investor profits were capped at 100 times the investment, which critics noted was hardly a tight limit, and some worried the move would make OpenAI no different from other AI startups despite its founding pledge to benefit humanity as a whole.",
+      "category": "safety claims vs behaviour",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said no pre-existing legal structure struck the right balance between raising capital and serving its mission.",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2019/03/11/openai-shifts-from-nonprofit-to-capped-profit-to-attract-capital/"
+        },
+        {
+          "label": "WIRED",
+          "url": "https://www.wired.com/story/compete-google-openai-seeks-investorsand-profits/"
+        },
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/openai-lp/"
+        }
+      ]
+    },
+    {
+      "id": "gpt2-too-dangerous-to-release",
+      "date": "2019-02-14",
+      "endDate": "2019-11-05",
+      "dateLabel": "Feb 14",
+      "title": "OpenAI says GPT-2 is 'too dangerous' to release, drawing accusations it broke its promise to stay open",
+      "summary": "OpenAI announced GPT-2 but withheld the full model, saying it was too good at generating convincing text and could be abused for fake news, impersonation or spam. Critics accused the nonprofit of reneging on its founding promise not to close off its research, and some called the rollout a publicity stunt. OpenAI released the full 1.5-billion-parameter model in November 2019, saying it had seen 'no strong evidence of misuse'.",
+      "category": "safety claims vs behaviour",
+      "status": "independent",
+      "tags": [
+        "Independent Reporting"
+      ],
+      "response": "OpenAI said it withheld the full model because of misuse risks, then released it in stages and in full in November 2019.",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2019/02/17/openai-text-generator-dangerous/"
+        },
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/2019/11/7/20953040/openai-text-generation-ai-gpt-2-full-model-release-1-5b-parameters"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2019-11-05",
+          "note": "OpenAI released the full GPT-2 model, saying it had seen 'no strong evidence of misuse'.",
+          "sources": [
+            {
+              "label": "The Verge",
+              "url": "https://www.theverge.com/2019/11/7/20953040/openai-text-generation-ai-gpt-2-full-model-release-1-5b-parameters"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
