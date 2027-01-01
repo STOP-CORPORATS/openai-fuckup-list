@@ -59,6 +59,46 @@
       ]
     },
     {
+      "id": "codex-astra-silently-served-luna",
+      "date": "2026-12-21",
+      "endDate": "2026-12-21",
+      "dateLabel": "Dec 21",
+      "title": "Paid ChatGPT users report Codex silently serving GPT-5.6 Luna when they selected GPT-6.3 Astra",
+      "summary": "Since December 2026, ChatGPT Plus, Pro and Team subscribers have filed multiple GitHub issues and OpenAI forum posts reporting that Codex and ChatGPT answered with the older GPT-5.6 Luna model when they had selected GPT-6.3 Astra or other flagship models, while the app kept showing the selected model and usage was still counted against their allowance; an earlier forum report from September 2026 described the same pattern. OpenAI has not publicly confirmed or explained the reports, and one Pro user said OpenAI support declined to confirm a routing change.",
+      "category": "other",
+      "status": "independent",
+      "tags": [
+        "Independent Assessment"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "GitHub: Silent server-side model downgrade (#69815)",
+          "url": "https://github.com/openai/codex/issues/69815"
+        },
+        {
+          "label": "GitHub: Pro $100 models silently routed to gpt-5.6-luna (#70228)",
+          "url": "https://github.com/openai/codex/issues/70228"
+        },
+        {
+          "label": "GitHub: Billed as gpt-6.3-astra, served gpt-5.6-luna (#70670)",
+          "url": "https://github.com/openai/codex/issues/70670"
+        },
+        {
+          "label": "OpenAI Developer Community",
+          "url": "https://community.openai.com/t/persistent-model-usage-discrepancy-gpt-5-6-luna-dominates-analytics-despite-explicit-sol-and-astra-model-selection/1448755"
+        },
+        {
+          "label": "OpenAI Developer Community (September report)",
+          "url": "https://community.openai.com/t/openai-serves-gpt-5-6-luna-for-gpt-6-astra-requests-on-pro-20x/1399403"
+        },
+        {
+          "label": "Enjoy Agentic Industries",
+          "url": "https://enjoy.dev/blog/codex-luna-instead-of-astra/"
+        }
+      ]
+    },
+    {
       "id": "newsweek-publisher-class-action",
       "date": "2026-12-17",
       "endDate": "2026-12-17",
