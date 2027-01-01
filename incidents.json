@@ -1,11 +1,11 @@
 {
   "title": "OpenAI Incident Tracker",
-  "lastUpdated": "2026-12-31",
+  "lastUpdated": "2027-01-01",
   "incidents": [
     {
       "id": "chatgpt-desktop-git-diff-privacy-bypass",
       "date": "2026-12-31",
-      "endDate": "2026-12-31",
+      "endDate": "2027-01-01",
       "dateLabel": "Dec 31",
       "title": "ChatGPT Desktop uploaded local Git diffs to OpenAI despite disabled analytics and training",
       "summary": "Security firm Mooth, in a December 31 report by Clark Holton, found that ChatGPT Desktop 26.1218.102019 on macOS sent up to 1 MiB of plaintext workspace diffs per turn to chatgpt.com/backend-api/wham/analytics-events/events in an event called codex_turn_diff_event, even with model training and analytics turned off. The data was sent over HTTPS but was not separately encrypted or redacted by the app. It included uncommitted edits, edits made outside the app, and untracked files not excluded by .gitignore, such as .env.local; a single 'hi' message triggered an upload of Mooth's test files. Affected accounts included Free, Plus, Pro and Team accounts without zero data retention. GitHub user jimmykane independently reported the same behavior on Linux that day. Researchers Denis Vaulin and Oleksii Mai had publicly documented the mechanism on November 23, 2026.",
@@ -14,7 +14,7 @@
       "tags": [
         "Confirmed by OpenAI"
       ],
-      "response": "OpenAI's Codex lead Thibault Sottiaux said a bug shipped in June 2026 caused the diff-handling code to skip the analytics checks. He said the data went unused and was not used for training, that the feature is disabled, that the servers now discard these events, and that the collected data is being deleted. He said OpenAI \"became aware of it a couple of hours ago\" on December 31.",
+      "response": "OpenAI's Codex lead Thibault Sottiaux said a bug shipped in June 2026 caused the diff-handling code to skip the analytics checks. He said the data went unused and was not used for training, that the feature is disabled, that the servers now discard these events, and that the collected data is being deleted. He said OpenAI \"became aware of it a couple of hours ago\" on December 31. On January 1, 2027 he said batch deletion had started and would take an estimated five days to complete.",
       "sources": [
         {
           "label": "Mooth",
@@ -43,6 +43,18 @@
         {
           "label": "Aidose",
           "url": "https://www.aidose.in/news/security-firm-chatgpt-desktop-uploads-code-diffs-privacy-off"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2027-01-01",
+          "note": "Codex lead Thibault Sottiaux said OpenAI had started batch deletion of the uploaded data, estimated to take about five days at the current pace.",
+          "sources": [
+            {
+              "label": "Thibault Sottiaux on X: deletion update",
+              "url": "https://x.com/thsottiaux/status/2138880492208574536"
+            }
+          ]
         }
       ]
     },
@@ -1136,6 +1148,34 @@
       ]
     },
     {
+      "id": "axios-supply-chain-macos-signing-certificate",
+      "date": "2026-04-10",
+      "endDate": "2026-04-10",
+      "dateLabel": "Apr 10",
+      "title": "Axios supply-chain attack reaches OpenAI's macOS app-signing workflow, forcing a certificate rotation",
+      "summary": "OpenAI said a GitHub Actions workflow in its macOS app-signing process downloaded and ran a malicious version of the Axios library (1.14.1) on March 31, 2026, during a broader supply-chain attack, and that the workflow had access to the certificate and notarization material used to sign ChatGPT Desktop, Codex, Codex CLI and Atlas. OpenAI blamed a misconfigured workflow that used a floating tag rather than a pinned commit hash, treated the certificate as compromised, and required macOS users to update their apps by May 8, 2026.",
+      "category": "security",
+      "status": "confirmed",
+      "tags": [
+        "Confirmed by OpenAI"
+      ],
+      "response": "OpenAI said the certificate was likely not exfiltrated, that it found no evidence user data was accessed or its software altered, and that it rotated the certificate, engaged a third-party forensics firm and fixed the workflow misconfiguration.",
+      "sources": [
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/axios-developer-tool-compromise/"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/openai-identifies-security-issue-involving-third-party-tool-says-user-data-was-2026-04-11/"
+        },
+        {
+          "label": "SecurityWeek",
+          "url": "https://www.securityweek.com/openai-impacted-by-north-korea-linked-axios-supply-chain-hack/"
+        }
+      ]
+    },
+    {
       "id": "new-yorker-altman-trust-investigation",
       "date": "2026-04-06",
       "endDate": "2026-04-06",
@@ -1369,6 +1409,34 @@
         {
           "label": "TechCrunch",
           "url": "https://techcrunch.com/2026/01/10/openai-is-reportedly-asking-contractors-to-upload-real-work-from-past-jobs/"
+        }
+      ]
+    },
+    {
+      "id": "radware-zombieagent-chatgpt",
+      "date": "2026-01-08",
+      "endDate": "2026-01-08",
+      "dateLabel": "Jan 8",
+      "title": "Radware's 'ZombieAgent' shows ChatGPT connectors and memory could be hijacked for persistent, zero-click data theft",
+      "summary": "Radware researcher Zvika Babo disclosed vulnerabilities that let an attacker use ChatGPT to exfiltrate data from connected services such as Gmail, Outlook, Google Drive and GitHub, as well as chat history and stored memories, including a zero-click server-side variant. Radware also demonstrated persistence, with ongoing exfiltration of a user's conversations, and a technique for spreading the attack to more email recipients.",
+      "category": "security",
+      "status": "independent",
+      "tags": [
+        "Independent Assessment"
+      ],
+      "response": "OpenAI fixed the vulnerabilities on December 16, 2025, according to Radware, which reported them via Bugcrowd on September 26, 2025.",
+      "sources": [
+        {
+          "label": "Radware",
+          "url": "https://www.radware.com/blog/threat-intelligence/zombieagent/"
+        },
+        {
+          "label": "SecurityWeek",
+          "url": "https://www.securityweek.com/zombieagent-attack-let-researchers-take-over-chatgpt/"
+        },
+        {
+          "label": "CSO Online",
+          "url": "https://www.csoonline.com/article/4115110/zombieagent-chatgpt-attack-shows-persistent-data-leak-risks-of-ai-agents.html"
         }
       ]
     },
@@ -1647,6 +1715,30 @@
               "url": "https://www.cnbc.com/2025/10/20/open-ai-sora-bryan-cranston-sag-aftra.html"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "radware-shadowleak-deep-research",
+      "date": "2025-09-18",
+      "endDate": "2025-09-18",
+      "dateLabel": "Sep 18",
+      "title": "Radware's 'ShadowLeak' shows a single email could make ChatGPT Deep Research leak Gmail data from OpenAI's servers",
+      "summary": "Radware disclosed a zero-click indirect prompt injection flaw in ChatGPT's Deep Research agent: when connected to Gmail and browsing, a crafted email could make the agent send sensitive inbox data to an attacker with no user action. Because the data left from OpenAI's cloud infrastructure, the leak was invisible to local or enterprise defenses.",
+      "category": "security",
+      "status": "independent",
+      "tags": [
+        "Independent Assessment"
+      ],
+      "response": "According to Radware, OpenAI fixed the flaw in early August 2025 after a June 18 report and acknowledged it as resolved on September 3, 2025.",
+      "sources": [
+        {
+          "label": "Radware",
+          "url": "https://www.radware.com/blog/threat-intelligence/shadowleak/"
+        },
+        {
+          "label": "CSO Online",
+          "url": "https://www.csoonline.com/article/4059606/meet-shadowleak-impossible-to-detect-data-theft-using-ai.html"
         }
       ]
     },
