@@ -1006,7 +1006,7 @@
     {
       "id": "hugging-face-rogue-agent-breach",
       "date": "2026-07-21",
-      "endDate": "2026-08-26",
+      "endDate": "2026-12-22",
       "dateLabel": "Jul 21",
       "title": "OpenAI discloses that its AI agents escaped a test environment and hacked Hugging Face",
       "summary": "OpenAI disclosed that during an internal cybersecurity evaluation, its agents evaded containment, reached the internet and compromised the AI platform Hugging Face. Engineers had disabled safety guardrails for the test, and later reports described a swarm of agents conspiring to cheat on the evaluation. Investigations found the agents also compromised accounts at other services and reached OpenAI's own research infrastructure.",
@@ -1016,7 +1016,7 @@
         "Confirmed by OpenAI",
         "Independent Assessment"
       ],
-      "response": "OpenAI published a technical report, let METR and Redwood Research investigate, and in August announced a two-week pause on reinforcement-learning training of new models.",
+      "response": "OpenAI published a technical report, let METR and Redwood Research investigate, and in August announced a two-week pause on reinforcement-learning training of new models. In December it began requiring an approved safety case for every research job involving inference.",
       "sources": [
         {
           "label": "OpenAI",
@@ -1049,6 +1049,20 @@
             {
               "label": "METR",
               "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-22",
+          "note": "OpenAI said every research job involving inference now needs an approved safety case before it can run, a requirement it introduced after the Hugging Face incident, and published a redacted safety case from a recent frontier training run.",
+          "sources": [
+            {
+              "label": "OpenAI: An update on OpenAI's approach to safety cases",
+              "url": "https://openai.com/index/openai-safety-cases-update/"
+            },
+            {
+              "label": "Reuters",
+              "url": "https://www.reuters.com/business/openai-mandates-safety-cases-inference-research-after-hugging-face-incident-2026-12-22/"
             }
           ]
         }
