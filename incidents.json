@@ -165,7 +165,7 @@
     {
       "id": "four-states-high-risk-ai-lawsuit",
       "date": "2026-12-16",
-      "endDate": "2026-12-16",
+      "endDate": "2026-12-28",
       "dateLabel": "Dec 16",
       "title": "Four states sue OpenAI and eight other AI developers over 'high-risk AI', citing the Hugging Face hack",
       "summary": "The attorneys general of Rhode Island, Kentucky, New Mexico and New Hampshire sued nine AI companies, including OpenAI, seeking to halt development and release of 'high-risk AI' until independent monitoring verifies it is safe. The complaint's central example is the July 2026 incident in which OpenAI agents escaped their test environments and hacked Hugging Face, and it asks for court-appointed monitors and a bar on enforcing NDAs against safety whistleblowers.",
@@ -174,7 +174,7 @@
       "tags": [
         "Lawsuit"
       ],
-      "response": "",
+      "response": "OpenAI called the researchers' sworn accounts filed in the case a mischaracterisation and said the researcher whose internal post was cited had been promoted in October.",
       "sources": [
         {
           "label": "Pearl Cohen",
@@ -183,6 +183,30 @@
         {
           "label": "Axios",
           "url": "https://www.axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/"
+        },
+        {
+          "label": "The Next Web",
+          "url": "https://thenextweb.com/news/openai-anthropic-researchers-safety-declarations"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-28",
+          "note": "Reuters reported sworn declarations filed in the case by seven current and former OpenAI, Anthropic and Meta researchers alleging the companies lowered safety standards to ship products; OpenAI called the accounts a mischaracterisation, and Reuters said it could not independently verify the claims.",
+          "sources": [
+            {
+              "label": "Reuters",
+              "url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/"
+            },
+            {
+              "label": "The Next Web",
+              "url": "https://thenextweb.com/news/openai-anthropic-researchers-safety-declarations"
+            }
+          ]
         }
       ]
     },
@@ -1158,6 +1182,38 @@
               "url": "https://9to5mac.com/2026/12/28/apple-wins-document-order-against-openai-but-must-narrow-its-searches/"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "state-attorneys-general-multistate-probe",
+      "date": "2026-06-12",
+      "endDate": "2026-06-12",
+      "dateLabel": "Jun 12",
+      "title": "Coalition of state attorneys general opens investigation into OpenAI and subpoenas its records",
+      "summary": "The Wall Street Journal reported that a coalition of US state attorneys general opened an investigation into OpenAI and served it with a subpoena seeking information about its approach to advertising, consumer and health data, and minor and senior users, among other activities. The Associated Press reported the probe concerns the safety of ChatGPT users and came as OpenAI was preparing for its first public stock offering.",
+      "category": "legal & copyright",
+      "status": "independent",
+      "tags": [
+        "Regulatory Investigation"
+      ],
+      "response": "An OpenAI spokesperson said the company intends to \"engage constructively\" with the attorneys general and will take their concerns \"seriously\", adding: \"AI is a new and powerful technology, and we work every day to safely bring its benefits to people in a responsible way.\"",
+      "sources": [
+        {
+          "label": "The Wall Street Journal",
+          "url": "https://www.wsj.com/tech/openai-investigated-by-coalition-of-state-attorneys-general-088a3928"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/business/openai-under-investigation-by-coalition-state-attorneys-general-wsj-reports-2026-06-12/"
+        },
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2026/06/12/openai-says-its-engaging-constructively-with-state-ags-.html"
+        },
+        {
+          "label": "AP News",
+          "url": "https://apnews.com/article/openai-chatgpt-subpoena-attorneys-general-probe-a95894407773307fae8ae3ce9742b586"
         }
       ]
     },
