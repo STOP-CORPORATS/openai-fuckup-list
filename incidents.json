@@ -1,6 +1,6 @@
 {
   "title": "OpenAI Incident Tracker",
-  "lastUpdated": "2027-01-01",
+  "lastUpdated": "2027-01-02",
   "incidents": [
     {
       "id": "chatgpt-desktop-git-diff-privacy-bypass",
@@ -471,6 +471,38 @@
         {
           "label": "Courthouse News",
           "url": "https://www.courthousenews.com/texas-attorney-general-accuses-openai-of-lying-about-chatgpt-safety-and-safeguards"
+        }
+      ]
+    },
+    {
+      "id": "checchia-chatgpt-ads-pixel-wiretap-lawsuit",
+      "date": "2026-10-23",
+      "endDate": "2026-10-23",
+      "dateLabel": "Oct 23",
+      "title": "Proposed class action alleges OpenAI's ChatGPT ads pixel tracked people on other companies' websites without consent",
+      "summary": "Two plaintiffs filed Checchia v. OpenAI OpCo in federal court in San Francisco, alleging that the ChatGPT Ads Measurement Pixel, which advertisers place on their own websites, sent visitors' page views, form entries and purchases to OpenAI tied to identifiers without consent, including for people without a ChatGPT account. The complaint brings federal and state wiretapping and privacy claims; no court has ruled on them and no class has been certified.",
+      "category": "privacy & surveillance",
+      "status": "disputed",
+      "tags": [
+        "Lawsuit"
+      ],
+      "response": "",
+      "sources": [
+        {
+          "label": "CourtListener: Checchia v. OpenAI OpCo, 3:26-cv-12445",
+          "url": "https://www.courtlistener.com/docket/75013883/checchia-v-openai-opco-llc/"
+        },
+        {
+          "label": "U.S. District Court, N.D. California",
+          "url": "https://cand.uscourts.gov/cases-e-filing/cases/326-cv-12445-crb/checchia-et-al-v-openai-opco-llc"
+        },
+        {
+          "label": "ClaimMoney",
+          "url": "https://claimmoney.com/lawsuits/openai-chatgpt-ads-pixel-lawsuit/"
+        },
+        {
+          "label": "MLex",
+          "url": "https://www.mlex.com/mlex/articles/2542702/openai-hit-with-us-federal-state-wiretapping-claims-over-tracking"
         }
       ]
     },
